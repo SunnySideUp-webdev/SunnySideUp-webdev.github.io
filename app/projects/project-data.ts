@@ -6,9 +6,11 @@
  *
  * Design projects ('design') are shown as printed work:
  * - `card`: the home card picture. `prints`: two pieces laid over each other in the hero.
- * - `logos`, `palette` and `typography` (optional) fill the brand system section.
- * - `pieces`: the identity applied at each picture's own proportions, two per row, or three
- *   with `piecesPerRow: 3` for small pictures.
+ * - A brand identity fills the brand system section with `logos`, `palette` and `typography`
+ *   (optional), then shows `pieces`, the identity applied, two per row, or three with
+ *   `piecesPerRow: 3` for small pictures.
+ * - Work that spans several areas (editing, ads, print…) gives `sections` instead: the page
+ *   opens with an index of the areas and shows each one with its pictures, row by row.
  * Every picture is given with its size in pixels (see `Picture`), so it is never cropped.
  *
  * Development projects ('development') are shown as screens:
@@ -17,29 +19,26 @@
  *   the laptop; the third one appears on the tablet.
  * - `mobile`: optional phone screenshot. Leave it out for desktop-only projects.
  *
- * `process`, `quote` and `takeaways` are optional: leave them out until there is something true
+ * `thinking` (the key decisions), `process`, `quote` and `takeaways` are optional: leave them out until there is something true
  * to say, and the page skips those sections.
  */
 import type { Locale, Localized } from '../i18n/messages'
 
-export type ProjectSlug = 'tokki-studio' | 'matte-studio' | 'fleurie' | 'north-haven' | 'novatech' | 'dev-log'
+export type ProjectSlug = 'tokki-studio' | 'matte-studio' | 'alan-benchoam' | 'fleurie' | 'north-haven' | 'novatech' | 'dev-log'
 /** Colors of the home card preview (see project-card.module.css). */
-export type ProjectTheme = 'tokki' | 'matte' | 'fleurie' | 'haven' | 'novatech' | 'devlog'
+export type ProjectTheme = 'tokki' | 'matte' | 'benchoam' | 'fleurie' | 'haven' | 'novatech' | 'devlog'
 export type ProjectCategory = 'design' | 'development'
 /** Display order of the categories on the home page. */
 export const projectCategories: ProjectCategory[] = ['design', 'development']
-export type FeatureIcon = 'bell' | 'list' | 'bolt' | 'chart' | 'type' | 'sparkle' | 'shapes' | 'seal'
+export type FeatureIcon =
+  | 'bell' | 'list' | 'bolt' | 'chart' | 'type' | 'sparkle' | 'shapes' | 'seal'
+  | 'camera' | 'layers' | 'eye' | 'pen' | 'megaphone' | 'book'
 type ProjectLinks = { live?: string; repo?: string; prototype?: string }
 /** A picture in public/ and its size in pixels. */
 export type Picture = { src: string; width: number; height: number }
 type Captioned<T> = T & { title: Localized; description: Localized }
 
-type DesignDetails = {
-  category: 'design'
-  tools: string[]
-  deliverables: Localized[]
-  card: string
-  prints: { front: Picture; back: Picture }
+type BrandIdentity = {
   /** Drawn side by side; `width` is the drawn width in CSS pixels. */
   logos: { picture: Picture; label: Localized; width: number }[]
   palette: string[]
@@ -47,6 +46,25 @@ type DesignDetails = {
   piecesPerRow?: 2 | 3
   pieces: Captioned<{ picture: Picture }>[]
 }
+
+/** One area of work; `id` is its anchor in the page. */
+type WorkSection = {
+  id: string
+  icon: FeatureIcon
+  title: Localized
+  description: Localized
+  /** Pictures in a row share one height, at most `rowHeight` CSS pixels (540 by default). */
+  rowHeight?: number
+  rows: { picture: Picture; caption: Localized }[][]
+}
+
+type DesignDetails = {
+  category: 'design'
+  tools: string[]
+  deliverables: Localized[]
+  card: string
+  prints: { front: Picture; back: Picture }
+} & (BrandIdentity | { sections: WorkSection[] })
 
 type DevelopmentDetails = {
   category: 'development'
@@ -69,8 +87,8 @@ type ProjectSource = (DesignDetails | DevelopmentDetails) & {
   challenge: Localized
   goal: Localized
   badge: { top: Localized; bottom: Localized }
-  thinkingCopy: Localized
-  thinking: { title: Localized; description: Localized; icon: FeatureIcon }[]
+  thinkingCopy?: Localized
+  thinking?: { title: Localized; description: Localized; icon: FeatureIcon }[]
   process?: { title: Localized; description: Localized }[]
   quote?: Localized
   takeaways?: Localized[]
@@ -84,11 +102,16 @@ export type ProjectCase = (
     category: 'design'
     deliverables: string[]
     prints: { front: Picture; back: Picture }
-    logos: { picture: Picture; label: string; width: number }[]
-    palette: string[]
-    typography?: { family: string; role: string; specimen: Picture }[]
-    piecesPerRow: 2 | 3
-    pieces: ({ picture: Picture } & Caption)[]
+    /** Set for a brand identity. */
+    brand?: {
+      logos: { picture: Picture; label: string; width: number }[]
+      palette: string[]
+      typography?: { family: string; role: string; specimen: Picture }[]
+      piecesPerRow: 2 | 3
+      pieces: ({ picture: Picture } & Caption)[]
+    }
+    /** Set instead of `brand` for work that spans several areas. */
+    sections?: ({ id: string; icon: FeatureIcon; rowHeight: number; rows: { picture: Picture; caption: string }[][] } & Caption)[]
   }
   | {
     category: 'development'
@@ -114,8 +137,8 @@ export type ProjectCase = (
   challenge: string
   goal: string
   badge: { top: string; bottom: string }
-  thinkingCopy: string
-  thinking: { title: string; description: string; icon: FeatureIcon }[]
+  thinkingCopy?: string
+  thinking?: { title: string; description: string; icon: FeatureIcon }[]
   process?: Caption[]
   quote?: string
   takeaways?: string[]
@@ -127,6 +150,7 @@ const githubRepo = (name: string) => `https://github.com/SunnySideUp-webdev/${na
 const picture = (slug: ProjectSlug) => (file: string, width: number, height: number): Picture => ({ src: `/projects/${slug}/${file}`, width, height })
 const tokki = picture('tokki-studio')
 const matte = picture('matte-studio')
+const benchoam = picture('alan-benchoam')
 
 const projects: ProjectSource[] = [
   {
@@ -265,6 +289,141 @@ const projects: ProjectSource[] = [
       { picture: matte('bag.jpg', 1600, 1600), title: { en: 'Bag & tag', es: 'Bolsa y etiqueta' }, description: { en: 'A lilac bag with the logo and a hang tag with the seal.', es: 'Una bolsa lila con el logo y una etiqueta colgante con el sello.' } },
       { picture: matte('monogram.jpg', 1600, 1600), title: { en: 'Monogram', es: 'Monograma' }, description: { en: 'The M with its sparkles over the brand pattern.', es: 'La M con sus destellos sobre el patrón de la marca.' } },
       { picture: matte('agenda.jpg', 1600, 1200), title: { en: 'Appointment book', es: 'Agenda de citas' }, description: { en: 'Daily pages with columns for time, client and technician.', es: 'Páginas diarias con columnas para hora, cliente y técnica.' } },
+    ],
+  },
+  {
+    slug: 'alan-benchoam',
+    title: 'Alan Benchoam Photography',
+    theme: 'benchoam',
+    category: 'design',
+    tools: ['Photoshop'],
+    deliverables: [
+      { en: 'RAW & eye photo editing', es: 'Edición RAW y de ojos' },
+      { en: 'Composites', es: 'Montajes' },
+      { en: 'Logo, ads & editorial', es: 'Logo, publicidad y editorial' },
+    ],
+    card: benchoam('door-vendor.jpg', 1280, 1054).src,
+    prints: { front: benchoam('irises-four.jpg', 1280, 1280), back: benchoam('red-wall.jpg', 1090, 725) },
+    cardDescription: {
+      en: 'Photo editing and design for a photographer: RAW edits, composites, iris portraits, ads and price lists.',
+      es: 'Edición de fotografía y diseño para un fotógrafo: edición RAW, montajes, retratos de iris, publicidad y listas de precios.',
+    },
+    description: {
+      before: { en: 'Photo editing and design for a ', es: 'Edición de fotografía y diseño para un ' },
+      emphasis: { en: 'photographer', es: 'fotógrafo' },
+      after: { en: ', from the RAW file to ads and printed pieces.', es: ', del archivo RAW a la publicidad y las piezas impresas.' },
+    },
+    role: [{ en: 'Photo Editor', es: 'Editora de fotografía' }, { en: 'Graphic Designer', es: 'Diseñadora gráfica' }],
+    timeline: [{ en: '2020 – 2022', es: '2020 – 2022' }],
+    context: {
+      en: 'Alan Benchoam is a photographer. From 2020 to 2022 I edited his photos and designed pieces for his work, including Ventanas al Alma, his line of framed prints and jewelry made from a photo of your own eye.',
+      es: 'Alan Benchoam es fotógrafo. De 2020 a 2022 edité sus fotografías y diseñé piezas para su trabajo, entre ellas Ventanas al Alma, su línea de cuadros y joyas hechos a partir de una foto de tu propio ojo.',
+    },
+    challenge: {
+      en: 'Handle very different jobs for one photographer, from retouching and composites to ads and price lists, and keep the photos at their best in all of them.',
+      es: 'Resolver trabajos muy distintos para un mismo fotógrafo, del retoque y los montajes a la publicidad y las listas de precios, sin que las fotos pierdan calidad en ninguno.',
+    },
+    goal: {
+      en: 'Photos ready to print and sell, and pieces that present his work and Ventanas al Alma clearly.',
+      es: 'Fotos listas para imprimir y vender, y piezas que presenten con claridad su trabajo y Ventanas al Alma.',
+    },
+    badge: { top: { en: 'alan benchoam', es: 'alan benchoam' }, bottom: { en: 'photography', es: 'photography' } },
+    sections: [
+      {
+        id: 'raw',
+        icon: 'camera',
+        title: { en: 'RAW editing', es: 'Edición RAW' },
+        description: { en: 'Color, light and detail worked from the RAW file.', es: 'Color, luz y detalle trabajados desde el archivo RAW.' },
+        rows: [
+          [
+            { picture: benchoam('lakeside.jpg', 1280, 968), caption: { en: 'Lakeside at sunset', es: 'Atardecer junto al lago' } },
+            { picture: benchoam('red-wall.jpg', 1090, 725), caption: { en: 'Portrait against a red wall', es: 'Retrato frente a una pared roja' } },
+          ],
+          [
+            { picture: benchoam('rider.jpg', 640, 501), caption: { en: 'Rider in traditional dress', es: 'Jinete con traje típico' } },
+            { picture: benchoam('food.jpg', 1280, 853), caption: { en: 'Food photography', es: 'Fotografía de comida' } },
+            { picture: benchoam('portrait-bw.jpg', 755, 683), caption: { en: 'Black-and-white portrait', es: 'Retrato en blanco y negro' } },
+          ],
+        ],
+      },
+      {
+        id: 'composites',
+        icon: 'layers',
+        title: { en: 'Composites', es: 'Montajes' },
+        description: { en: 'Several images combined into one: new scenes, collages and prints placed in a room.', es: 'Varias imágenes en una sola: escenas nuevas, collages y cuadros ambientados en un espacio.' },
+        rows: [
+          [
+            { picture: benchoam('door-vendor.jpg', 1280, 1054), caption: { en: 'Door, vendor and sign', es: 'Puerta, vendedor y letrero' } },
+            { picture: benchoam('dancers.jpg', 1280, 1137), caption: { en: 'Dancers across a triptych', es: 'Bailarines en un tríptico' } },
+          ],
+          [
+            { picture: benchoam('door-turquoise.jpg', 1280, 497), caption: { en: 'Turquoise door', es: 'Puerta turquesa' } },
+            { picture: benchoam('door-wood.jpg', 1280, 494), caption: { en: 'Wooden door', es: 'Puerta de madera' } },
+          ],
+          [
+            { picture: benchoam('triptych-room.jpg', 782, 718), caption: { en: 'Door triptych in a room', es: 'Tríptico de puertas ambientado' } },
+            { picture: benchoam('gallery-wall.jpg', 1280, 1280), caption: { en: 'Gallery wall', es: 'Pared de cuadros' } },
+            { picture: benchoam('puertas-huehue.jpg', 1142, 1280), caption: { en: 'Puertas de Huehue collage', es: 'Collage Puertas de Huehue' } },
+          ],
+        ],
+      },
+      {
+        id: 'eyes',
+        icon: 'eye',
+        title: { en: 'Eye photo editing', es: 'Edición de ojos' },
+        description: { en: 'Iris photographs edited for the Ventanas al Alma prints.', es: 'Fotografías de iris editadas para los cuadros de Ventanas al Alma.' },
+        rows: [
+          [
+            { picture: benchoam('irises-four.jpg', 1280, 1280), caption: { en: 'Four iris prints', es: 'Cuatro cuadros de iris' } },
+            { picture: benchoam('irises-eight.jpg', 1280, 665), caption: { en: 'A series of eight irises', es: 'Una serie de ocho iris' } },
+          ],
+        ],
+      },
+      {
+        id: 'logo',
+        icon: 'pen',
+        title: { en: 'Logo', es: 'Logotipo' },
+        description: { en: 'The Ventanas al Alma logo: an iris drawn as a burst of black lines.', es: 'El logo de Ventanas al Alma: un iris dibujado como un estallido de líneas negras.' },
+        rowHeight: 420,
+        rows: [
+          [{ picture: benchoam('logo.jpg', 1247, 1280), caption: { en: 'Symbol and name', es: 'Símbolo y nombre' } }],
+        ],
+      },
+      {
+        id: 'advertising',
+        icon: 'megaphone',
+        title: { en: 'Advertising', es: 'Publicidad' },
+        description: { en: 'A roll-up banner, bank promotions, gallery posters and a stand for a mall.', es: 'Un banner roll-up, promociones con un banco, afiches para la galería y un stand para centro comercial.' },
+        rows: [
+          [
+            { picture: benchoam('banner.jpg', 1280, 1278), caption: { en: 'Roll-up banner', es: 'Banner roll-up' } },
+            { picture: benchoam('promo-bicredit.jpg', 1280, 1280), caption: { en: 'BiCredit promotion', es: 'Promoción BiCredit' } },
+            { picture: benchoam('promo-club-bi.jpg', 1276, 1280), caption: { en: 'Club Bi promotion', es: 'Promoción Club Bi' } },
+          ],
+          [
+            { picture: benchoam('poster-biwi.jpg', 1280, 1013), caption: { en: 'Vintage-style poster', es: 'Afiche de estilo vintage' } },
+            { picture: benchoam('poster-sixpack.jpg', 1280, 997), caption: { en: 'Six-pack poster', es: 'Afiche del six-pack' } },
+          ],
+          [
+            { picture: benchoam('stand-drawing.jpg', 1280, 1117), caption: { en: 'Stand with measurements', es: 'Stand con medidas' } },
+            { picture: benchoam('stand-placement.jpg', 1280, 958), caption: { en: 'Placement in the mall', es: 'Ubicación en el centro comercial' } },
+            { picture: benchoam('stand-mall.jpg', 1280, 960), caption: { en: 'Stand mockup', es: 'Simulación del stand' } },
+          ],
+        ],
+      },
+      {
+        id: 'editorial',
+        icon: 'book',
+        title: { en: 'Editorial design', es: 'Diseño editorial' },
+        description: { en: 'Price lists and an eye color chart that explain the products.', es: 'Listas de precios y una tabla de color de ojos que explican los productos.' },
+        rows: [
+          [
+            { picture: benchoam('eye-color-chart.jpg', 1075, 1280), caption: { en: "Baby's eye color chart", es: 'Tabla de color de ojos del bebé' } },
+            { picture: benchoam('prices-frames.jpg', 990, 1280), caption: { en: 'Price list: frames', es: 'Lista de precios: cuadros' } },
+            { picture: benchoam('prices-jewelry.jpg', 857, 1280), caption: { en: 'Price list: jewelry and frames', es: 'Lista de precios: joyas y cuadros' } },
+          ],
+        ],
+      },
     ],
   },
   {
@@ -678,11 +837,25 @@ function localize(project: ProjectSource, locale: Locale): ProjectCase {
       cover: project.card,
       deliverables: project.deliverables.map(t),
       prints: project.prints,
-      logos: project.logos.map((logo) => ({ picture: logo.picture, label: t(logo.label), width: logo.width })),
-      palette: project.palette,
-      typography: project.typography?.map((type) => ({ family: type.family, role: t(type.role), specimen: type.specimen })),
-      piecesPerRow: project.piecesPerRow ?? 2,
-      pieces: project.pieces.map((piece) => ({ picture: piece.picture, ...caption(piece) })),
+      ...('sections' in project
+        ? {
+          sections: project.sections.map((section) => ({
+            id: section.id,
+            icon: section.icon,
+            ...caption(section),
+            rowHeight: section.rowHeight ?? 540,
+            rows: section.rows.map((row) => row.map((piece) => ({ picture: piece.picture, caption: t(piece.caption) }))),
+          })),
+        }
+        : {
+          brand: {
+            logos: project.logos.map((logo) => ({ picture: logo.picture, label: t(logo.label), width: logo.width })),
+            palette: project.palette,
+            typography: project.typography?.map((type) => ({ family: type.family, role: t(type.role), specimen: type.specimen })),
+            piecesPerRow: project.piecesPerRow ?? 2,
+            pieces: project.pieces.map((piece) => ({ picture: piece.picture, ...caption(piece) })),
+          },
+        }),
     }
     : {
       category: project.category,
@@ -708,8 +881,8 @@ function localize(project: ProjectSource, locale: Locale): ProjectCase {
     challenge: t(project.challenge),
     goal: t(project.goal),
     badge: { top: t(project.badge.top), bottom: t(project.badge.bottom) },
-    thinkingCopy: t(project.thinkingCopy),
-    thinking: project.thinking.map((item) => ({ icon: item.icon, ...caption(item) })),
+    thinkingCopy: project.thinkingCopy && t(project.thinkingCopy),
+    thinking: project.thinking?.map((item) => ({ icon: item.icon, ...caption(item) })),
     process: project.process?.map(caption),
     quote: project.quote && t(project.quote),
     takeaways: project.takeaways?.map(t),

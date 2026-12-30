@@ -7,18 +7,21 @@ import { ContactSection, SiteFooter } from '../components/site-contact'
 import { SiteHeader } from '../components/site-header'
 import { siteConfig } from '../config/site'
 import { localeHref, messages, type Locale } from '../i18n/messages'
-import { getProjectCase, type FeatureIcon as FeatureIconName, type ProjectCase } from './project-data'
+import { getProjectCase, type FeatureIcon as FeatureIconName, type Picture, type ProjectCase } from './project-data'
 import { ProjectImage } from './project-image'
 import styles from './project-page.module.css'
 
 /*
  * One case-study page for every project. Both categories share the hero copy, the summary, the key
- * decisions, the process, the quote and the takeaways. Design projects show printed pieces, their
- * brand system and the identity applied; development projects show a laptop, their stack with a
- * code excerpt, a screen gallery and the phone view.
+ * decisions, the process, the quote and the takeaways. Design projects show printed pieces, then
+ * either a brand identity (its brand system and the identity applied) or, for work that spans
+ * several areas, an index of the areas and a section for each; development projects show a laptop,
+ * their stack with a code excerpt, a screen gallery and the phone view.
  */
 
 type DesignCase = Extract<ProjectCase, { category: 'design' }>
+type Brand = NonNullable<DesignCase['brand']>
+type WorkSection = NonNullable<DesignCase['sections']>[number]
 type DevelopmentCase = Extract<ProjectCase, { category: 'development' }>
 
 /** Shared by the English and Spanish routes so both stay in sync. */
@@ -76,6 +79,12 @@ function FeatureIcon({ icon }: { icon: FeatureIconName }) {
   if (icon === 'sparkle') return <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 5c1 9 4 12 13 13-9 1-12 4-13 13-1-9-4-12-13-13 9-1 12-4 13-13Z" /></svg>
   if (icon === 'shapes') return <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M9 10c4-4 10-2 12 2s6 3 7 8-5 9-10 7-6-5-10-6-3-8 1-11Z" /><circle cx="26" cy="9" r="3" /></svg>
   if (icon === 'seal') return <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="12" /><path d="M13 23V13l5 6 5-6v10" /></svg>
+  if (icon === 'camera') return <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M6 13h5l2.5-3.5h9L25 13h5v14H6Z" /><circle cx="18" cy="20" r="4.5" /></svg>
+  if (icon === 'layers') return <svg viewBox="0 0 36 36" aria-hidden="true"><path d="m18 6 12 6-12 6-12-6Z" /><path d="m6 18 12 6 12-6" /><path d="m6 24 12 6 12-6" /></svg>
+  if (icon === 'eye') return <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 18s5-9 14-9 14 9 14 9-5 9-14 9S4 18 4 18Z" /><circle cx="18" cy="18" r="4.5" /></svg>
+  if (icon === 'pen') return <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 5 10 17l3.5 10h9L26 17Z" /><path d="M18 5v10" /><circle cx="18" cy="17.5" r="2.5" /><path d="M12.5 31h11" /></svg>
+  if (icon === 'megaphone') return <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M7 15v6h4l12 6V9l-12 6H7Z" /><path d="m11 21 2 7h3l-1-7" /><path d="M27 14c1.5 1 2 2.5 2 4s-.5 3-2 4" /></svg>
+  if (icon === 'book') return <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 10c-3-2-7-3-12-3v19c5 0 9 1 12 3 3-2 7-3 12-3V7c-5 0-9 1-12 3Z" /><path d="M18 10v19" /></svg>
   return <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="11" /><path d="M18 7v11h11" /></svg>
 }
 
@@ -127,32 +136,32 @@ function Laptop({ project }: { project: DevelopmentCase }) {
   )
 }
 
-/** Design projects: the logos, the palette and, when known, the typefaces. */
-function BrandSystem({ project, locale }: { project: DesignCase; locale: Locale }) {
+/** Brand identities: the logos, the palette and, when known, the typefaces. */
+function BrandSystem({ title, brand, locale }: { title: string; brand: Brand; locale: Locale }) {
   const copy = messages[locale].project
   return (
     <section className={styles.visualSection}>
       <div className={styles.sectionIntro}><h2>{copy.visualTitle}</h2><span /><p>{copy.visualCopy}</p></div>
       <div className={styles.brandGrid}>
         <div className={styles.logoCard}>
-          {project.logos.map(({ picture, label, width }) => (
+          {brand.logos.map(({ picture, label, width }) => (
             <figure key={label} style={{ '--logo-width': `${width}px` } as CSSProperties}>
-              <Image src={picture.src} width={picture.width} height={picture.height} alt={`${project.title} — ${label}`} sizes={`${width}px`} />
+              <Image src={picture.src} width={picture.width} height={picture.height} alt={`${title} — ${label}`} sizes={`${width}px`} />
               <figcaption>{label}</figcaption>
             </figure>
           ))}
         </div>
-        <div className={project.typography ? undefined : styles.wideCard}>
+        <div className={brand.typography ? undefined : styles.wideCard}>
           <h3>{copy.palette}</h3>
           <ul className={styles.swatches}>
-            {project.palette.map((hex) => <li key={hex}><span style={{ background: hex }} /><small>{hex}</small></li>)}
+            {brand.palette.map((hex) => <li key={hex}><span style={{ background: hex }} /><small>{hex}</small></li>)}
           </ul>
         </div>
-        {project.typography && (
+        {brand.typography && (
           <div>
             <h3>{copy.typography}</h3>
             <ul className={styles.specimens}>
-              {project.typography.map((type) => (
+              {brand.typography.map((type) => (
                 <li key={type.family}>
                   <Image src={type.specimen.src} width={type.specimen.width} height={type.specimen.height} alt="" sizes="380px" />
                   <b>{type.family}</b><small>{type.role}</small>
@@ -167,30 +176,70 @@ function BrandSystem({ project, locale }: { project: DesignCase; locale: Locale 
   )
 }
 
-/** Design projects: the identity applied; the pieces in a row share one height and keep their own proportions. */
-function BrandPieces({ project, locale, last }: { project: DesignCase; locale: Locale; last: boolean }) {
+/**
+ * Pictures side by side that share one height and keep their own proportions. With `maxHeight`,
+ * the row is narrowed and centered so that it is never taller than that.
+ */
+function PieceRow({ pieces, maxHeight }: { pieces: { picture: Picture; title: string; description?: string }[]; maxHeight?: number }) {
+  const ratio = (picture: Picture) => picture.width / picture.height
+  // 20px is the gap between pictures in .pieceRow.
+  const maxWidth = maxHeight && pieces.reduce((width, { picture }) => width + ratio(picture) * maxHeight, (pieces.length - 1) * 20)
+  return (
+    <div className={styles.pieceRow} style={maxWidth ? { maxWidth } : undefined}>
+      {pieces.map(({ picture, title, description }) => (
+        <figure key={picture.src} style={{ '--ratio': ratio(picture) } as CSSProperties}>
+          <Image src={picture.src} width={picture.width} height={picture.height} alt="" sizes="(max-width: 760px) 100vw, 50vw" />
+          <figcaption>{description ? <><b>{title}</b>{description}</> : title}</figcaption>
+        </figure>
+      ))}
+    </div>
+  )
+}
+
+/** Brand identities: the identity applied, `piecesPerRow` pictures per row. */
+function BrandPieces({ brand, locale, last }: { brand: Brand; locale: Locale; last: boolean }) {
   const copy = messages[locale].project
-  const rows: DesignCase['pieces'][] = []
-  const perRow = project.piecesPerRow
-  for (let index = 0; index < project.pieces.length; index += perRow) rows.push(project.pieces.slice(index, index + perRow))
+  const rows: Brand['pieces'][] = []
+  for (let index = 0; index < brand.pieces.length; index += brand.piecesPerRow) rows.push(brand.pieces.slice(index, index + brand.piecesPerRow))
   return (
     <section className={`${styles.actionSection} ${last ? styles.lastSection : ''}`}>
       <div className={styles.wideHeading}><h2>{copy.piecesTitle}</h2><p>{copy.piecesCopy}</p></div>
-      <div className={styles.pieceRows}>
-        {rows.map((row) => (
-          <div key={row[0].title} className={styles.pieceRow}>
-            {row.map(({ picture, title, description }) => (
-              <figure key={title} style={{ '--ratio': picture.width / picture.height } as CSSProperties}>
-                <Image src={picture.src} width={picture.width} height={picture.height} alt="" sizes="(max-width: 760px) 100vw, 50vw" />
-                <figcaption><b>{title}</b>{description}</figcaption>
-              </figure>
-            ))}
-          </div>
-        ))}
-      </div>
+      <div className={styles.pieceRows}>{rows.map((row) => <PieceRow key={row[0].picture.src} pieces={row} />)}</div>
       <Flower className={`${styles.edgeFlower} ${styles.actionBlackFlower}`} dark center />
     </section>
   )
+}
+
+/** Work that spans several areas: an index of the areas, in place of the key decisions. */
+function WorkIndex({ sections, locale }: { sections: WorkSection[]; locale: Locale }) {
+  const copy = messages[locale].project
+  return (
+    <section className={styles.thinkingSection}>
+      <div className={styles.sectionIntro}><h2>{copy.workTitle}</h2><span /><p>{copy.workCopy}</p><Sparkle /></div>
+      <Sparkle className={styles.thinkingTinySparkle} />
+      <nav className={`${styles.thinkingGrid} ${styles.workIndex}`} aria-label={copy.workTitle}>
+        {sections.map((section) => (
+          <a key={section.id} href={`#${section.id}`}>
+            <span className={styles.featureIcon}><FeatureIcon icon={section.icon} /></span>
+            <div><h3>{section.title}</h3><p>{section.description}</p></div>
+          </a>
+        ))}
+      </nav>
+    </section>
+  )
+}
+
+/** Work that spans several areas: one numbered section per area, laid out row by row. */
+function WorkSections({ sections, last }: { sections: WorkSection[]; last: boolean }) {
+  return sections.map((section, index) => (
+    <section key={section.id} id={section.id} className={`${styles.actionSection} ${styles.workSection} ${last && index === sections.length - 1 ? styles.lastSection : ''}`}>
+      <div className={styles.wideHeading}><small>{String(index + 1).padStart(2, '0')}</small><h2>{section.title}</h2><p>{section.description}</p></div>
+      <div className={styles.pieceRows}>
+        {section.rows.map((row) => <PieceRow key={row[0].picture.src} pieces={row.map(({ picture, caption }) => ({ picture, title: caption }))} maxHeight={section.rowHeight} />)}
+      </div>
+      {index === 0 && <Flower className={`${styles.edgeFlower} ${styles.actionBlackFlower}`} dark center />}
+    </section>
+  ))
 }
 
 /** Development projects: what each tool was for, plus a short code sample. */
@@ -256,7 +305,7 @@ export function ProjectPage({ slug, locale }: { slug: string; locale: Locale }) 
     ['goal', copy.goal, project.goal],
   ]
   const toolLines = [project.tools.slice(0, 2), project.tools.slice(2)].filter((group) => group.length > 0)
-  // Without phone, quote or takeaways, the gallery is the last section before the contact wave.
+  // Without phone, quote or takeaways, the gallery (or the last work section) comes right before the contact wave.
   const galleryIsLast = !project.quote && !project.takeaways?.length && !(project.category === 'development' && project.mobile)
 
   return (
@@ -295,11 +344,13 @@ export function ProjectPage({ slug, locale }: { slug: string; locale: Locale }) 
           <Flower className={`${styles.edgeFlower} ${styles.summaryBlackFlower}`} dark center />
         </section>
 
-        <section className={styles.thinkingSection}>
-          <div className={styles.sectionIntro}><h2>{copy.thinkingTitle[project.category]}</h2><span /><p>{project.thinkingCopy}</p><Sparkle /></div>
-          <Sparkle className={styles.thinkingTinySparkle} />
-          <div className={styles.thinkingGrid}>{project.thinking.map((item) => <article key={item.title}><span className={styles.featureIcon}><FeatureIcon icon={item.icon} /></span><div><h3>{item.title}</h3><p>{item.description}</p></div></article>)}</div>
-        </section>
+        {project.thinking ? (
+          <section className={styles.thinkingSection}>
+            <div className={styles.sectionIntro}><h2>{copy.thinkingTitle[project.category]}</h2><span /><p>{project.thinkingCopy}</p><Sparkle /></div>
+            <Sparkle className={styles.thinkingTinySparkle} />
+            <div className={styles.thinkingGrid}>{project.thinking.map((item) => <article key={item.title}><span className={styles.featureIcon}><FeatureIcon icon={item.icon} /></span><div><h3>{item.title}</h3><p>{item.description}</p></div></article>)}</div>
+          </section>
+        ) : project.category === 'design' && project.sections && <WorkIndex sections={project.sections} locale={locale} />}
 
         {project.process && (
           <section className={styles.processSection}>
@@ -310,7 +361,10 @@ export function ProjectPage({ slug, locale }: { slug: string; locale: Locale }) 
         )}
 
         {project.category === 'design'
-          ? <><BrandSystem project={project} locale={locale} /><BrandPieces project={project} locale={locale} last={galleryIsLast} /></>
+          ? <>
+            {project.brand && <><BrandSystem title={project.title} brand={project.brand} locale={locale} /><BrandPieces brand={project.brand} locale={locale} last={galleryIsLast} /></>}
+            {project.sections && <WorkSections sections={project.sections} last={galleryIsLast} />}
+          </>
           : <><BuildDetails project={project} locale={locale} /><ScreenGallery project={project} locale={locale} last={galleryIsLast} /></>}
 
         <DevicesAndQuote project={project} locale={locale} />
