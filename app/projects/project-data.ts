@@ -5,9 +5,10 @@
  * first two of each; the "More" button opens the full list.
  *
  * Design projects ('design') are shown as printed work:
- * - `prints`: two pieces laid over each other in the hero; `front` is also the home card picture.
- * - `logos`, `palette` and `typography` fill the brand system section.
- * - `pieces`: the identity applied, shown two per row at their own proportions.
+ * - `card`: the home card picture. `prints`: two pieces laid over each other in the hero.
+ * - `logos`, `palette` and `typography` (optional) fill the brand system section.
+ * - `pieces`: the identity applied at each picture's own proportions, two per row, or three
+ *   with `piecesPerRow: 3` for small pictures.
  * Every picture is given with its size in pixels (see `Picture`), so it is never cropped.
  *
  * Development projects ('development') are shown as screens:
@@ -21,9 +22,9 @@
  */
 import type { Locale, Localized } from '../i18n/messages'
 
-export type ProjectSlug = 'matte-studio' | 'fleurie' | 'north-haven' | 'novatech' | 'dev-log'
+export type ProjectSlug = 'tokki-studio' | 'matte-studio' | 'fleurie' | 'north-haven' | 'novatech' | 'dev-log'
 /** Colors of the home card preview (see project-card.module.css). */
-export type ProjectTheme = 'matte' | 'fleurie' | 'haven' | 'novatech' | 'devlog'
+export type ProjectTheme = 'tokki' | 'matte' | 'fleurie' | 'haven' | 'novatech' | 'devlog'
 export type ProjectCategory = 'design' | 'development'
 /** Display order of the categories on the home page. */
 export const projectCategories: ProjectCategory[] = ['design', 'development']
@@ -37,10 +38,13 @@ type DesignDetails = {
   category: 'design'
   tools: string[]
   deliverables: Localized[]
+  card: string
   prints: { front: Picture; back: Picture }
-  logos: { main: Picture; alternates: Picture }
+  /** Drawn side by side; `width` is the drawn width in CSS pixels. */
+  logos: { picture: Picture; label: Localized; width: number }[]
   palette: string[]
-  typography: { family: string; role: Localized; specimen: Picture }[]
+  typography?: { family: string; role: Localized; specimen: Picture }[]
+  piecesPerRow?: 2 | 3
   pieces: Captioned<{ picture: Picture }>[]
 }
 
@@ -80,9 +84,10 @@ export type ProjectCase = (
     category: 'design'
     deliverables: string[]
     prints: { front: Picture; back: Picture }
-    logos: { main: Picture; alternates: Picture }
+    logos: { picture: Picture; label: string; width: number }[]
     palette: string[]
-    typography: { family: string; role: string; specimen: Picture }[]
+    typography?: { family: string; role: string; specimen: Picture }[]
+    piecesPerRow: 2 | 3
     pieces: ({ picture: Picture } & Caption)[]
   }
   | {
@@ -119,9 +124,79 @@ export type ProjectCase = (
 const frontendDeveloper: Localized = { en: 'Frontend Developer', es: 'Desarrolladora frontend' }
 const personalProject: Localized = { en: 'Personal project', es: 'Proyecto personal' }
 const githubRepo = (name: string) => `https://github.com/SunnySideUp-webdev/${name}`
-const matte = (file: string, width: number, height: number): Picture => ({ src: `/projects/matte-studio/${file}`, width, height })
+const picture = (slug: ProjectSlug) => (file: string, width: number, height: number): Picture => ({ src: `/projects/${slug}/${file}`, width, height })
+const tokki = picture('tokki-studio')
+const matte = picture('matte-studio')
 
 const projects: ProjectSource[] = [
+  {
+    slug: 'tokki-studio',
+    title: 'Tokki Studio',
+    theme: 'tokki',
+    category: 'design',
+    tools: ['Illustrator', 'Photoshop'],
+    deliverables: [
+      { en: 'Symbol & logo', es: 'Símbolo y logo' },
+      { en: 'Brand colors', es: 'Colores de marca' },
+      { en: 'Merch & stationery', es: 'Merch y papelería' },
+    ],
+    card: tokki('stationery.jpg', 681, 309).src,
+    prints: { front: tokki('mark.jpg', 1024, 1024), back: tokki('card.jpg', 336, 360) },
+    // The lockups are cut from the mockups, so they are drawn small.
+    logos: [
+      { picture: tokki('mark.jpg', 1024, 1024), label: { en: 'Symbol', es: 'Símbolo' }, width: 230 },
+      { picture: tokki('lockup-positive.jpg', 190, 212), label: { en: 'Positive', es: 'Positivo' }, width: 190 },
+      { picture: tokki('lockup-negative.jpg', 160, 196), label: { en: 'Negative', es: 'Negativo' }, width: 170 },
+    ],
+    // Approximate: sampled from flat areas of the mockups (the logo file for the black).
+    palette: ['#000000', '#FFFFFF', '#D0BAE8', '#9E74B9', '#E3CBD2'],
+    cardDescription: {
+      en: 'My personal brand: a bunny symbol in black, white and lilac, applied to merch and stationery.',
+      es: 'Mi marca personal: un conejo en negro, blanco y lila, aplicado a merch y papelería.',
+    },
+    description: {
+      before: { en: 'My personal brand: a ', es: 'Mi marca personal: un ' },
+      emphasis: { en: 'bunny', es: 'conejo' },
+      after: { en: ' that signs my work as a designer and developer.', es: ' que firma mi trabajo como diseñadora y desarrolladora.' },
+    },
+    role: [{ en: 'Brand Designer', es: 'Diseñadora de marca' }],
+    timeline: [{ en: '2026', es: '2026' }, { en: 'Personal brand', es: 'Marca personal' }],
+    context: {
+      en: 'Tokki Studio is the name I use to present and sign my work as a designer and developer. Tokki (토끼) means "rabbit" in Korean.',
+      es: 'Tokki Studio es el nombre con el que presento y firmo mi trabajo como diseñadora y desarrolladora. Tokki (토끼) significa "conejo" en coreano.',
+    },
+    challenge: {
+      en: 'Create a symbol simple enough to stay recognizable at any size, from a pin to a T-shirt.',
+      es: 'Crear un símbolo lo bastante simple para reconocerse en cualquier tamaño, desde un pin hasta una camiseta.',
+    },
+    goal: {
+      en: 'A bunny symbol and a name that work in positive and negative, with a short palette of black, white and lilac.',
+      es: 'Un símbolo y un nombre que funcionen en positivo y en negativo, con una paleta corta de negro, blanco y lila.',
+    },
+    badge: { top: { en: 'tokki', es: 'tokki' }, bottom: { en: 'studio', es: 'studio' } },
+    thinkingCopy: {
+      en: 'The choices that make the bunny recognizable.',
+      es: 'Las decisiones que hacen reconocible al conejo.',
+    },
+    thinking: [
+      { icon: 'shapes', title: { en: 'A simple silhouette', es: 'Una silueta simple' }, description: { en: 'Long ears and a round face, drawn as one solid shape.', es: 'Orejas largas y una cara redonda, en una sola forma sólida.' } },
+      { icon: 'sparkle', title: { en: 'Features in negative space', es: 'Rasgos en negativo' }, description: { en: 'The eyes and the nose are cut out of the black.', es: 'Los ojos y la nariz se recortan del negro.' } },
+      { icon: 'seal', title: { en: 'Positive and negative', es: 'Positivo y negativo' }, description: { en: 'It works in black on light colors and in white on black.', es: 'Funciona en negro sobre colores claros y en blanco sobre negro.' } },
+      { icon: 'type', title: { en: 'A bold name', es: 'Un nombre con peso' }, description: { en: 'Heavy capitals sit under the symbol.', es: 'Mayúsculas gruesas acompañan al símbolo.' } },
+    ],
+    piecesPerRow: 3,
+    pieces: [
+      { picture: tokki('card.jpg', 336, 360), title: { en: 'Business card', es: 'Tarjeta de presentación' }, description: { en: 'Black, with the symbol and the name in white.', es: 'Negra, con el símbolo y el nombre en blanco.' } },
+      { picture: tokki('tshirt.jpg', 339, 528), title: { en: 'T-shirt', es: 'Camiseta' }, description: { en: 'The logo in white on black.', es: 'El logo en blanco sobre negro.' } },
+      { picture: tokki('pins.jpg', 335, 384), title: { en: 'Pins', es: 'Pines' }, description: { en: 'Black and lilac pins with the name.', es: 'Pines en negro y lila con el nombre.' } },
+      { picture: tokki('notebook.jpg', 336, 401), title: { en: 'Notebook', es: 'Cuaderno' }, description: { en: 'A white cover with the full logo.', es: 'Una portada blanca con el logo completo.' } },
+      { picture: tokki('mug.jpg', 335, 312), title: { en: 'Mug', es: 'Taza' }, description: { en: 'The negative version, white on black.', es: 'La versión en negativo, blanco sobre negro.' } },
+      { picture: tokki('tote.jpg', 336, 444), title: { en: 'Tote bag', es: 'Bolsa de tela' }, description: { en: 'The black logo on light pink.', es: 'El logo negro sobre rosa claro.' } },
+      { picture: tokki('phone.jpg', 339, 402), title: { en: 'Phone wallpaper', es: 'Fondo de pantalla' }, description: { en: 'The logo on the brand lilac.', es: 'El logo sobre el lila de la marca.' } },
+      { picture: tokki('letterhead.jpg', 335, 415), title: { en: 'Letterhead', es: 'Hoja membretada' }, description: { en: 'A small logo in the header.', es: 'El logo pequeño en el encabezado.' } },
+      { picture: tokki('cup.jpg', 335, 379), title: { en: 'Coffee cup', es: 'Vaso de café' }, description: { en: 'Lilac stripes and the black logo.', es: 'Franjas lilas y el logo en negro.' } },
+    ],
+  },
   {
     slug: 'matte-studio',
     title: 'Matte Studio',
@@ -133,8 +208,12 @@ const projects: ProjectSource[] = [
       { en: 'Palette & typography', es: 'Paleta y tipografía' },
       { en: 'Stationery & packaging', es: 'Papelería y empaque' },
     ],
+    card: matte('cover.jpg', 1236, 1600).src,
     prints: { front: matte('cover.jpg', 1236, 1600), back: matte('monogram.jpg', 1600, 1600) },
-    logos: { main: matte('logo-main.jpg', 330, 150), alternates: matte('logos-alt.jpg', 676, 152) },
+    logos: [
+      { picture: matte('logo-main.jpg', 330, 150), label: { en: 'Main logo', es: 'Logo principal' }, width: 300 },
+      { picture: matte('logos-alt.jpg', 676, 152), label: { en: 'Alternate logos', es: 'Logos alternativos' }, width: 560 },
+    ],
     // Sampled from the brand board, in its order.
     palette: [
       '#5A516F', '#E59D85', '#C3D6D5', '#D9DAE4', '#BDB1C0', '#E89C26', '#EDDDD3', '#E1ABC5',
@@ -593,12 +672,13 @@ function localize(project: ProjectSource, locale: Locale): ProjectCase {
     ? {
       category: project.category,
       tools: project.tools,
-      cover: project.prints.front.src,
+      cover: project.card,
       deliverables: project.deliverables.map(t),
       prints: project.prints,
-      logos: project.logos,
+      logos: project.logos.map((logo) => ({ picture: logo.picture, label: t(logo.label), width: logo.width })),
       palette: project.palette,
-      typography: project.typography.map((type) => ({ family: type.family, role: t(type.role), specimen: type.specimen })),
+      typography: project.typography?.map((type) => ({ family: type.family, role: t(type.role), specimen: type.specimen })),
+      piecesPerRow: project.piecesPerRow ?? 2,
       pieces: project.pieces.map((piece) => ({ picture: piece.picture, ...caption(piece) })),
     }
     : {

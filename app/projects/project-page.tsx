@@ -106,12 +106,12 @@ function ProjectLinks({ links, locale }: { links: DevelopmentCase['links']; loca
 }
 
 /** Design hero: two printed pieces laid over each other, in place of the laptop. */
-function PrintStack({ project, locale }: { project: DesignCase; locale: Locale }) {
+function PrintStack({ project }: { project: DesignCase }) {
   const { front, back } = project.prints
   return (
     <div className={styles.prints}>
       <Image className={`${styles.print} ${styles.printBack}`} src={back.src} width={back.width} height={back.height} alt="" sizes="320px" />
-      <Image className={`${styles.print} ${styles.printFront}`} src={front.src} width={front.width} height={front.height} alt={`${project.title} — ${messages[locale].project.mainLogo}`} sizes="300px" priority />
+      <Image className={`${styles.print} ${styles.printFront}`} src={front.src} width={front.width} height={front.height} alt={project.title} sizes="300px" priority />
     </div>
   )
 }
@@ -127,52 +127,52 @@ function Laptop({ project }: { project: DevelopmentCase }) {
   )
 }
 
-/** Design projects: logos, palette and type, taken from the brand board. */
+/** Design projects: the logos, the palette and, when known, the typefaces. */
 function BrandSystem({ project, locale }: { project: DesignCase; locale: Locale }) {
   const copy = messages[locale].project
-  const { main, alternates } = project.logos
   return (
     <section className={styles.visualSection}>
       <div className={styles.sectionIntro}><h2>{copy.visualTitle}</h2><span /><p>{copy.visualCopy}</p></div>
       <div className={styles.brandGrid}>
         <div className={styles.logoCard}>
-          <figure>
-            <Image src={main.src} width={main.width} height={main.height} alt={`${project.title} — ${copy.mainLogo}`} sizes="330px" />
-            <figcaption>{copy.mainLogo}</figcaption>
-          </figure>
-          <figure>
-            <Image src={alternates.src} width={alternates.width} height={alternates.height} alt={`${project.title} — ${copy.altLogos}`} sizes="680px" />
-            <figcaption>{copy.altLogos}</figcaption>
-          </figure>
+          {project.logos.map(({ picture, label, width }) => (
+            <figure key={label} style={{ '--logo-width': `${width}px` } as CSSProperties}>
+              <Image src={picture.src} width={picture.width} height={picture.height} alt={`${project.title} — ${label}`} sizes={`${width}px`} />
+              <figcaption>{label}</figcaption>
+            </figure>
+          ))}
         </div>
-        <div>
+        <div className={project.typography ? undefined : styles.wideCard}>
           <h3>{copy.palette}</h3>
           <ul className={styles.swatches}>
             {project.palette.map((hex) => <li key={hex}><span style={{ background: hex }} /><small>{hex}</small></li>)}
           </ul>
         </div>
-        <div>
-          <h3>{copy.typography}</h3>
-          <ul className={styles.specimens}>
-            {project.typography.map((type) => (
-              <li key={type.family}>
-                <Image src={type.specimen.src} width={type.specimen.width} height={type.specimen.height} alt="" sizes="380px" />
-                <b>{type.family}</b><small>{type.role}</small>
-              </li>
-            ))}
-          </ul>
-        </div>
+        {project.typography && (
+          <div>
+            <h3>{copy.typography}</h3>
+            <ul className={styles.specimens}>
+              {project.typography.map((type) => (
+                <li key={type.family}>
+                  <Image src={type.specimen.src} width={type.specimen.width} height={type.specimen.height} alt="" sizes="380px" />
+                  <b>{type.family}</b><small>{type.role}</small>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
       <Sparkle className={styles.visualSparkle} />
     </section>
   )
 }
 
-/** Design projects: the identity applied, two pieces per row at the same height and their own proportions. */
+/** Design projects: the identity applied; the pieces in a row share one height and keep their own proportions. */
 function BrandPieces({ project, locale, last }: { project: DesignCase; locale: Locale; last: boolean }) {
   const copy = messages[locale].project
   const rows: DesignCase['pieces'][] = []
-  for (let index = 0; index < project.pieces.length; index += 2) rows.push(project.pieces.slice(index, index + 2))
+  const perRow = project.piecesPerRow
+  for (let index = 0; index < project.pieces.length; index += perRow) rows.push(project.pieces.slice(index, index + perRow))
   return (
     <section className={`${styles.actionSection} ${last ? styles.lastSection : ''}`}>
       <div className={styles.wideHeading}><h2>{copy.piecesTitle}</h2><p>{copy.piecesCopy}</p></div>
@@ -281,7 +281,7 @@ export function ProjectPage({ slug, locale }: { slug: string; locale: Locale }) 
             <ProjectBackdrop />
             <svg className={styles.heroLoop} viewBox="0 0 220 340" aria-hidden="true"><path d="M12 45C55 0 140 7 170 43C201 81 171 111 174 137C177 165 210 183 207 225C204 273 169 313 104 326" /></svg>
             <Sparkle className={`${styles.heroSparkle} ${styles.heroSparkleOne}`} /><Sparkle className={`${styles.heroSparkle} ${styles.heroSparkleTwo}`} />
-            {project.category === 'design' ? <PrintStack project={project} locale={locale} /> : <Laptop project={project} />}
+            {project.category === 'design' ? <PrintStack project={project} /> : <Laptop project={project} />}
             <div className={styles.smileFlower} aria-hidden="true"><Flower /><span /></div>
             <WorkBadge top={project.badge.top} bottom={project.badge.bottom} />
           </div>
