@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import type { CSSProperties } from 'react'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import { Flower, Sparkle } from '../components/decorations'
@@ -8,7 +9,7 @@ import { siteConfig } from '../config/site'
 import { localeHref, messages, type Locale } from '../i18n/messages'
 import { getProjectCase, type ProjectCase } from './project-data'
 import styles from './project-page.module.css'
-import { ProjectScreen } from './project-screens'
+import { ProjectVisual } from './project-screens'
 
 /** Shared by the English and Spanish routes so both stay in sync. */
 export function projectMetadata(slug: string, locale: Locale): Metadata {
@@ -128,7 +129,7 @@ function BuildDetails({ project, locale }: { project: Extract<ProjectCase, { cat
         </ul>
         <figure className={styles.codeCard}>
           <div className={styles.codeBar} aria-hidden="true"><i /><i /><i /><span>{project.code.file}</span></div>
-          <pre><code>{project.code.lines.map((line, index) => <span key={index} className={line.trim().startsWith('//') ? styles.codeComment : undefined}>{line || ' '}</span>)}</code></pre>
+          <pre><code>{project.code.lines.map((line, index) => <span key={index} className={/^(\/\/|--)/.test(line.trim()) ? styles.codeComment : undefined}>{line || ' '}</span>)}</code></pre>
           <figcaption>{project.code.caption}</figcaption>
         </figure>
       </div>
@@ -141,8 +142,8 @@ export function ProjectPage({ slug, locale }: { slug: string; locale: Locale }) 
   const project = getProjectCase(slug, locale)
   if (!project) notFound()
   const copy = messages[locale].project
-  const heroScreen = project.gallery[0].screen
-  const tabletScreen = project.gallery[2]?.screen ?? heroScreen
+  const heroVisual = project.gallery[0]
+  const tabletVisual = project.gallery[2] ?? heroVisual
   const summary: [SummaryType, string, string][] = [
     ['context', copy.context, project.context],
     ['challenge', copy.challenge, project.challenge],
@@ -169,7 +170,7 @@ export function ProjectPage({ slug, locale }: { slug: string; locale: Locale }) 
             <ProjectBackdrop />
             <svg className={styles.heroLoop} viewBox="0 0 220 340" aria-hidden="true"><path d="M12 45C55 0 140 7 170 43C201 81 171 111 174 137C177 165 210 183 207 225C204 273 169 313 104 326" /></svg>
             <Sparkle className={`${styles.heroSparkle} ${styles.heroSparkleOne}`} /><Sparkle className={`${styles.heroSparkle} ${styles.heroSparkleTwo}`} />
-            <div className={styles.laptop}><div className={styles.laptopFrame}><ProjectScreen screen={heroScreen} locale={locale} /></div><div className={styles.laptopBase} /></div>
+            <div className={styles.laptop}><div className={styles.laptopFrame}><ProjectVisual visual={heroVisual} locale={locale} alt={`${project.title}: ${heroVisual.title}`} /></div><div className={styles.laptopBase} /></div>
             <div className={styles.smileFlower} aria-hidden="true"><Flower /><span /></div>
             <WorkBadge top={project.badge.top} bottom={project.badge.bottom} />
           </div>
@@ -201,14 +202,16 @@ export function ProjectPage({ slug, locale }: { slug: string; locale: Locale }) 
 
         <section className={styles.actionSection}>
           <div className={styles.wideHeading}><h2>{project.title} {copy.inAction}</h2><p>{copy.screens}</p></div>
-          <div className={styles.galleryGrid}>{project.gallery.map((item) => <article key={item.title}><div className={styles.galleryPreview}><ProjectScreen screen={item.screen} locale={locale} /></div><h3>{item.title}</h3><p>{item.description}</p></article>)}</div>
+          <div className={styles.galleryGrid} style={{ '--gallery-cols': project.gallery.length } as CSSProperties}>{project.gallery.map((item) => <article key={item.title}><div className={styles.galleryPreview}><ProjectVisual visual={item} locale={locale} /></div><h3>{item.title}</h3><p>{item.description}</p></article>)}</div>
           <Flower className={`${styles.edgeFlower} ${styles.actionBlackFlower}`} dark center />
         </section>
 
-        <section className={styles.mobileSection}>
-          <div className={styles.sectionIntro}><h2>{copy.onTheGo}</h2><span /><p>{project.mobileCopy}</p></div>
-          <div className={styles.phone}><ProjectScreen screen={heroScreen} locale={locale} mobile /></div>
-          <div className={styles.tablet}><ProjectScreen screen={tabletScreen} locale={locale} /></div>
+        <section className={`${styles.mobileSection} ${project.mobile ? '' : styles.quoteOnly}`}>
+          {project.mobile && <>
+            <div className={styles.sectionIntro}><h2>{copy.onTheGo}</h2><span /><p>{project.mobile.copy}</p></div>
+            <div className={styles.phone}><ProjectVisual visual={project.mobile.visual} locale={locale} mobile /></div>
+            <div className={styles.tablet}><ProjectVisual visual={tabletVisual} locale={locale} /></div>
+          </>}
           <blockquote><span className={styles.quoteMark} aria-hidden="true"><Flower dark />”</span>{project.quote}<cite>— {copy.me}</cite><Sparkle /><span className={styles.quoteTape} aria-hidden="true" /></blockquote>
         </section>
 

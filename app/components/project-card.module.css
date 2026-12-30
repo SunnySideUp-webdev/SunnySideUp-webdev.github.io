@@ -12,8 +12,9 @@
 .projectCard:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(45,35,50,.09); }
 
 .projectPreview { height: 205px; padding: 15px 15px 0; background: #e5d8ef; }
-.projectPreview.willow, .projectPreview.pixel { background: var(--ink); }
-.projectPreview.cloud { background: #e2d3ee; }
+/* Dark previews for Willow, North Haven and Dev Log; the others keep the lilac. */
+.projectPreview.willow, .projectPreview.haven, .projectPreview.devlog { background: var(--ink); }
+.projectPreview.novatech { background: #e2d3ee; }
 
 .projectMock {
   display: flex;
@@ -26,8 +27,8 @@
 }
 .browserBar { display: flex; flex: 0 0 auto; gap: 3px; height: 12px; padding: 4px 6px; background: #242026; }
 .browserBar i { width: 4px; height: 4px; border-radius: 50%; background: rgba(255,255,255,.5); }
-.haven .browserBar, .cloud .browserBar { background: #ece4f2; }
-.haven .browserBar i, .cloud .browserBar i { background: #bba9cf; }
+.fleurie .browserBar, .novatech .browserBar { background: #ece4f2; }
+.fleurie .browserBar i, .novatech .browserBar i { background: #bba9cf; }
 .projectMock > .mockScreen { flex: 1; min-height: 0; height: auto; --screen-radius: 0; }
 
 .projectBody { padding: 13px 15px 15px; }

@@ -15,11 +15,15 @@ export const skillGroups: { label: Localized; items: Skill[] }[] = [
     ],
   },
   {
+    label: { en: 'Design', es: 'Diseño' },
+    items: ['Figma', 'Photoshop', 'Illustrator', 'Canva'],
+  },
+  {
     label: { en: 'Tools & Platforms', es: 'Herramientas y plataformas' },
     items: ['WordPress', 'Gravity Forms', 'Playwright', 'Vercel', 'Chatwoot', 'Strapi'],
   },
   {
     label: { en: 'Project Experience', es: 'Experiencia en proyectos' },
-    items: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Supabase', 'REST APIs', 'Vite', 'Figma'],
+    items: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Supabase', 'REST APIs', 'Vite'],
   },
 ]

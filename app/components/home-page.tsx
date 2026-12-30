@@ -46,8 +46,9 @@ function SkillArrow({ reverse = false }: { reverse?: boolean }) {
 export function HomePage({ locale }: { locale: Locale }) {
   const copy = messages[locale]
   const projects = getProjects(locale)
+  // The home page shows the first two projects of each category; "More" opens the full list.
   const projectGroups = projectCategories
-    .map((category) => ({ category, projects: projects.filter((project) => project.category === category) }))
+    .map((category) => ({ category, projects: projects.filter((project) => project.category === category).slice(0, 2) }))
     .filter((group) => group.projects.length > 0)
 
   return (

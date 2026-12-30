@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { localeHref, messages, type Locale } from '../i18n/messages'
 import type { ProjectCase } from '../projects/project-data'
-import { ProjectScreen } from '../projects/project-screens'
+import { ProjectVisual } from '../projects/project-screens'
 import styles from './project-card.module.css'
 
 type ProjectCardProps = {
@@ -19,7 +19,7 @@ export function ProjectCard({ project, locale, headingLevel = 3 }: ProjectCardPr
       <div className={`${styles.projectPreview} ${styles[project.theme] ?? ''}`}>
         <div className={styles.projectMock}>
           <div className={styles.browserBar}><i /><i /><i /></div>
-          <ProjectScreen className={styles.mockScreen} screen={project.gallery[0].screen} locale={locale} />
+          <ProjectVisual className={styles.mockScreen} visual={project.gallery[0]} locale={locale} />
         </div>
       </div>
       <div className={styles.projectBody}>
