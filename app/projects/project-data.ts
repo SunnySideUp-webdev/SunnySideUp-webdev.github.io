@@ -1,54 +1,62 @@
 /*
  * Every project shown on the site lives here: the home cards and the case-study pages both read
  * from this file. Each piece of text is written in English and Spanish side by side, so TypeScript
- * flags any translation that is missing.
+ * flags any translation that is missing. The home page groups the cards by category and shows the
+ * first two of each; the "More" button opens the full list.
  *
- * - `category`: 'design' projects show a palette and type section; 'development' projects show
- *   their stack and a code sample. The home page groups the cards by category and shows the
- *   first two of each; the "More" button opens the full list.
- * - `tools` (design) or `stack` (development): the first three also appear as chips on the home card.
- * - `links`: add `live`, `repo` and/or `prototype` URLs; while empty the page shows "Coming soon".
- * - `gallery`: three or four screens. Each one is either a real screenshot (`image`, a file in
- *   public/) or an illustrated mock (`screen`, see project-screens.tsx). The first one is also
- *   used on the home card and the laptop; the third one appears on the tablet.
- * - `mobile`: optional. The phone shows `mobile.image`, or the first mock in its phone layout.
- *   Leave it out for desktop-only projects and the "On the go" section only shows the quote.
+ * Design projects ('design') are shown as printed work:
+ * - `prints`: two pieces laid over each other in the hero; `front` is also the home card picture.
+ * - `logos`, `palette` and `typography` fill the brand system section.
+ * - `pieces`: the identity applied, shown two per row at their own proportions.
+ * Every picture is given with its size in pixels (see `Picture`), so it is never cropped.
  *
- * Willow is still sample content; the development projects are real.
+ * Development projects ('development') are shown as screens:
+ * - `stack` and `code`: what each tool was for, plus a short excerpt from the repo.
+ * - `gallery`: three or four screenshots. The first one is also the home card picture and fills
+ *   the laptop; the third one appears on the tablet.
+ * - `mobile`: optional phone screenshot. Leave it out for desktop-only projects.
+ *
+ * `process`, `quote` and `takeaways` are optional: leave them out until there is something true
+ * to say, and the page skips those sections.
  */
 import type { Locale, Localized } from '../i18n/messages'
-import type { ScreenId, Visual } from './project-screens'
 
-export type ProjectSlug = 'willow' | 'fleurie' | 'north-haven' | 'novatech' | 'dev-log'
+export type ProjectSlug = 'matte-studio' | 'fleurie' | 'north-haven' | 'novatech' | 'dev-log'
 /** Colors of the home card preview (see project-card.module.css). */
-export type ProjectTheme = 'willow' | 'fleurie' | 'haven' | 'novatech' | 'devlog'
+export type ProjectTheme = 'matte' | 'fleurie' | 'haven' | 'novatech' | 'devlog'
 export type ProjectCategory = 'design' | 'development'
 /** Display order of the categories on the home page. */
 export const projectCategories: ProjectCategory[] = ['design', 'development']
-type FeatureIcon = 'bell' | 'list' | 'bolt' | 'chart'
+export type FeatureIcon = 'bell' | 'list' | 'bolt' | 'chart' | 'type' | 'sparkle' | 'shapes' | 'seal'
 type ProjectLinks = { live?: string; repo?: string; prototype?: string }
-/** `font` picks how the specimen is drawn: the site's sans or serif font, or the system sans. */
-type TypeFont = 'sans' | 'serif' | 'system'
-type GalleryItem = ({ screen: ScreenId } | { image: string }) & { title: Localized; description: Localized }
+/** A picture in public/ and its size in pixels. */
+export type Picture = { src: string; width: number; height: number }
+type Captioned<T> = T & { title: Localized; description: Localized }
 
 type DesignDetails = {
   category: 'design'
   tools: string[]
-  palette: { hex: string; name: Localized }[]
-  typography: { family: string; font: TypeFont; role: Localized }[]
+  deliverables: Localized[]
+  prints: { front: Picture; back: Picture }
+  logos: { main: Picture; alternates: Picture }
+  palette: string[]
+  typography: { family: string; role: Localized; specimen: Picture }[]
+  pieces: Captioned<{ picture: Picture }>[]
 }
 
 type DevelopmentDetails = {
   category: 'development'
   stack: { name: string; use: Localized }[]
   code: { file: string; lines: string[]; caption: Localized }
+  links: ProjectLinks
+  gallery: Captioned<{ image: string }>[]
+  mobile?: { copy: Localized; image: string }
 }
 
 type ProjectSource = (DesignDetails | DevelopmentDetails) & {
   slug: ProjectSlug
   title: string
   theme: ProjectTheme
-  links: ProjectLinks
   cardDescription: Localized
   description: { before: Localized; emphasis: Localized; after: Localized }
   role: Localized[]
@@ -59,24 +67,31 @@ type ProjectSource = (DesignDetails | DevelopmentDetails) & {
   badge: { top: Localized; bottom: Localized }
   thinkingCopy: Localized
   thinking: { title: Localized; description: Localized; icon: FeatureIcon }[]
-  process: { title: Localized; description: Localized }[]
-  gallery: GalleryItem[]
-  mobile?: { copy: Localized; image?: string }
-  quote: Localized
-  takeaways: Localized[]
+  process?: { title: Localized; description: Localized }[]
+  quote?: Localized
+  takeaways?: Localized[]
 }
+
+type Caption = { title: string; description: string }
 
 /** A project with every text already resolved to one language. */
 export type ProjectCase = (
   | {
     category: 'design'
-    palette: { hex: string; name: string }[]
-    typography: { family: string; font: TypeFont; role: string }[]
+    deliverables: string[]
+    prints: { front: Picture; back: Picture }
+    logos: { main: Picture; alternates: Picture }
+    palette: string[]
+    typography: { family: string; role: string; specimen: Picture }[]
+    pieces: ({ picture: Picture } & Caption)[]
   }
   | {
     category: 'development'
     stack: { name: string; use: string }[]
     code: { file: string; lines: string[]; caption: string }
+    links: ProjectLinks
+    gallery: ({ image: string } & Caption)[]
+    mobile?: { copy: string; image: string }
   }
 ) & {
   slug: ProjectSlug
@@ -84,7 +99,8 @@ export type ProjectCase = (
   theme: ProjectTheme
   /** Tool names for the home chips and the hero; for development projects, the stack names. */
   tools: string[]
-  links: ProjectLinks
+  /** The home card picture. */
+  cover: string
   cardDescription: string
   description: { before: string; emphasis: string; after: string }
   role: string[]
@@ -95,92 +111,78 @@ export type ProjectCase = (
   badge: { top: string; bottom: string }
   thinkingCopy: string
   thinking: { title: string; description: string; icon: FeatureIcon }[]
-  process: { title: string; description: string }[]
-  gallery: (Visual & { title: string; description: string })[]
-  mobile?: { copy: string; visual: Visual }
-  quote: string
-  takeaways: string[]
+  process?: Caption[]
+  quote?: string
+  takeaways?: string[]
 }
 
 const frontendDeveloper: Localized = { en: 'Frontend Developer', es: 'Desarrolladora frontend' }
 const personalProject: Localized = { en: 'Personal project', es: 'Proyecto personal' }
 const githubRepo = (name: string) => `https://github.com/SunnySideUp-webdev/${name}`
+const matte = (file: string, width: number, height: number): Picture => ({ src: `/projects/matte-studio/${file}`, width, height })
 
 const projects: ProjectSource[] = [
   {
-    slug: 'willow',
-    title: 'Willow',
-    theme: 'willow',
+    slug: 'matte-studio',
+    title: 'Matte Studio',
+    theme: 'matte',
     category: 'design',
-    tools: ['Figma', 'Next.js', 'GSAP', 'Sanity'],
+    tools: ['Illustrator', 'Photoshop'],
+    deliverables: [
+      { en: 'Logo & variations', es: 'Logo y variantes' },
+      { en: 'Palette & typography', es: 'Paleta y tipografía' },
+      { en: 'Stationery & packaging', es: 'Papelería y empaque' },
+    ],
+    prints: { front: matte('cover.jpg', 1236, 1600), back: matte('monogram.jpg', 1600, 1600) },
+    logos: { main: matte('logo-main.jpg', 330, 150), alternates: matte('logos-alt.jpg', 676, 152) },
+    // Sampled from the brand board, in its order.
     palette: [
-      { hex: '#171515', name: { en: 'Espresso', es: 'Espresso' } },
-      { hex: '#F3EEE8', name: { en: 'Linen', es: 'Lino' } },
-      { hex: '#8A7F73', name: { en: 'Clay', es: 'Arcilla' } },
-      { hex: '#DCCAB6', name: { en: 'Sand', es: 'Arena' } },
-      { hex: '#E7D8C6', name: { en: 'Moon', es: 'Luna' } },
+      '#5A516F', '#E59D85', '#C3D6D5', '#D9DAE4', '#BDB1C0', '#E89C26', '#EDDDD3', '#E1ABC5',
+      '#E6B7A7', '#D0E1D1', '#CDBFD7', '#E5AD3E', '#B1BF6C', '#CAB4C1', '#E39064',
     ],
     typography: [
-      { family: 'Playfair Display', font: 'serif', role: { en: 'Headlines', es: 'Titulares' } },
-      { family: 'DM Sans', font: 'sans', role: { en: 'Body & navigation', es: 'Texto y navegación' } },
+      { family: 'Gishella Morely', role: { en: 'Logotype and titles', es: 'Logotipo y títulos' }, specimen: matte('type-gishella.jpg', 340, 104) },
+      { family: 'Louis George Café Light', role: { en: 'Tagline, contact details and supporting text', es: 'Lema, datos de contacto y textos de apoyo' }, specimen: matte('type-louis.jpg', 380, 106) },
     ],
-    links: {},
     cardDescription: {
-      en: 'Wellness brand site focused on calm UX, soft interactions & storytelling.',
-      es: 'Sitio para una marca de bienestar enfocado en una experiencia serena, interacciones suaves y narrativa.',
+      en: 'Brand identity concept for a nail & beauty studio: logo, palette and stationery.',
+      es: 'Concepto de identidad para un estudio de uñas y belleza: logo, paleta y papelería.',
     },
     description: {
-      before: { en: 'A wellness landing page shaped around ', es: 'Una landing page de bienestar construida alrededor de la ' },
-      emphasis: { en: 'calm', es: 'calma' },
-      after: { en: ', trust, and thoughtful storytelling.', es: ', la confianza y una narrativa intencional.' },
+      before: { en: 'A brand identity for a nail & beauty studio that feels ', es: 'Una identidad para un estudio de uñas y belleza que se siente ' },
+      emphasis: { en: 'elegant', es: 'elegante' },
+      after: { en: ' and playful at once.', es: ' y juguetona a la vez.' },
     },
-    role: [{ en: 'UI Designer', es: 'Diseñadora UI' }, frontendDeveloper],
-    timeline: [{ en: '2 weeks', es: '2 semanas' }, personalProject],
+    role: [{ en: 'Brand Designer', es: 'Diseñadora de marca' }],
+    timeline: [{ en: '2023', es: '2023' }, { en: 'Personal concept', es: 'Concepto personal' }],
     context: {
-      en: 'Wellness brands often rely on crowded pages and generic promises that make it difficult for visitors to connect with their story.',
-      es: 'Las marcas de bienestar suelen recurrir a páginas saturadas y promesas genéricas que dificultan la conexión de los visitantes con su historia.',
+      en: 'Matte Studio is a fictional nail & beauty studio I created as a personal project, to design a complete identity.',
+      es: 'Matte Studio es un estudio de uñas y belleza ficticio que creé como proyecto personal, para diseñar una identidad completa.',
     },
     challenge: {
-      en: 'The experience needed to feel editorial and expressive while remaining fast, accessible, and simple to explore.',
-      es: 'La experiencia debía sentirse editorial y expresiva, sin dejar de ser rápida, accesible y fácil de explorar.',
+      en: 'Make a small beauty studio look polished and memorable, with a system that works from a business card to an appointment book.',
+      es: 'Lograr que un estudio de belleza pequeño se vea cuidado y memorable, con un sistema que funcione desde una tarjeta hasta una agenda de citas.',
     },
     goal: {
-      en: 'Create a warm landing page that guides visitors naturally from the brand story to its rituals and resources.',
-      es: 'Crear una landing page cálida que guíe de forma natural desde la historia de la marca hasta sus rituales y recursos.',
+      en: 'A flexible identity: a main logo with variations, a shared palette and type pairing, and pieces ready to print.',
+      es: 'Una identidad flexible: un logo principal con variantes, una paleta y un par tipográfico compartidos, y piezas listas para imprimir.',
     },
-    badge: { top: { en: 'Calm by', es: 'Serenidad' }, bottom: { en: 'design', es: 'por diseño' } },
+    badge: { top: { en: 'nails &', es: 'nails &' }, bottom: { en: 'beauty', es: 'beauty' } },
     thinkingCopy: {
-      en: 'Choices that keep the experience warm, clear, and unhurried.',
-      es: 'Decisiones que mantienen la experiencia cálida, clara y sin prisa.',
+      en: 'The choices that give the brand its personality.',
+      es: 'Las decisiones que le dan personalidad a la marca.',
     },
     thinking: [
-      { icon: 'bell', title: { en: 'A calm first impression', es: 'Una primera impresión serena' }, description: { en: 'Set the tone with generous space and focused copy.', es: 'Definir el tono con espacio generoso y textos enfocados.' } },
-      { icon: 'list', title: { en: 'Story-led sections', es: 'Secciones guiadas por la historia' }, description: { en: 'Build a natural rhythm from message to offering.', es: 'Crear un ritmo natural desde el mensaje hasta la propuesta.' } },
-      { icon: 'bolt', title: { en: 'Gentle movement', es: 'Movimiento sutil' }, description: { en: 'Use animation to guide, never distract.', es: 'Usar la animación para guiar, nunca para distraer.' } },
-      { icon: 'chart', title: { en: 'Content that can grow', es: 'Contenido que puede crecer' }, description: { en: 'Keep editorial updates flexible and consistent.', es: 'Mantener las actualizaciones editoriales flexibles y consistentes.' } },
+      { icon: 'type', title: { en: 'A serif with presence', es: 'Una serif con presencia' }, description: { en: 'High-contrast letters make the name feel elegant.', es: 'Letras de alto contraste que hacen que el nombre se sienta elegante.' } },
+      { icon: 'sparkle', title: { en: 'Sparkles as a signature', es: 'Destellos como firma' }, description: { en: 'Two small stars add shine to the logo and the monogram.', es: 'Dos pequeños destellos dan brillo al logo y al monograma.' } },
+      { icon: 'shapes', title: { en: 'Organic shapes', es: 'Formas orgánicas' }, description: { en: 'A pattern of soft shapes in the palette colors ties every piece together.', es: 'Un patrón de formas suaves con los colores de la paleta une todas las piezas.' } },
+      { icon: 'seal', title: { en: 'A logo for every size', es: 'Un logo para cada tamaño' }, description: { en: "The M monogram and a round seal work where the full name doesn't fit.", es: 'El monograma M y un sello circular funcionan donde el nombre completo no cabe.' } },
     ],
-    process: [
-      { title: { en: 'Brand Research', es: 'Investigación de marca' }, description: { en: 'Defined the visual mood, audience, and narrative.', es: 'Definí la atmósfera visual, la audiencia y la narrativa.' } },
-      { title: { en: 'Content Flow', es: 'Flujo de contenido' }, description: { en: 'Mapped the story from first impression to action.', es: 'Mapeé la historia desde la primera impresión hasta la acción.' } },
-      { title: { en: 'Visual System', es: 'Sistema visual' }, description: { en: 'Built a reusable editorial layout and type scale.', es: 'Construí una composición editorial y una escala tipográfica reutilizables.' } },
-      { title: { en: 'Motion Pass', es: 'Revisión de movimiento' }, description: { en: 'Added restrained transitions and tested performance.', es: 'Agregué transiciones sutiles y comprobé el rendimiento.' } },
-    ],
-    gallery: [
-      { screen: 'willowHero', title: { en: 'Landing Hero', es: 'Hero de la landing' }, description: { en: 'A quiet introduction with a clear visual hierarchy.', es: 'Una introducción serena con una jerarquía visual clara.' } },
-      { screen: 'willowLibrary', title: { en: 'Ritual Library', es: 'Biblioteca de rituales' }, description: { en: 'A flexible collection for discovering daily practices.', es: 'Una colección flexible para descubrir prácticas diarias.' } },
-      { screen: 'willowStory', title: { en: 'Story Detail', es: 'Detalle de historia' }, description: { en: 'An editorial view that keeps long-form content inviting.', es: 'Una vista editorial que mantiene atractivo el contenido extenso.' } },
-      { screen: 'willowJournal', title: { en: 'Journal', es: 'Diario' }, description: { en: 'A calm content grid designed for continued exploration.', es: 'Una cuadrícula de contenido serena diseñada para seguir explorando.' } },
-    ],
-    mobile: { copy: { en: 'A soft, readable experience that keeps its rhythm on smaller screens.', es: 'Una experiencia suave y legible que conserva su ritmo en pantallas pequeñas.' } },
-    quote: {
-      en: 'A calm interface can still feel expressive when every detail has a reason to be there.',
-      es: 'Una interfaz serena puede sentirse expresiva cuando cada detalle tiene una razón de ser.',
-    },
-    takeaways: [
-      { en: 'Story before decoration', es: 'La historia antes que la decoración' },
-      { en: 'Motion with intention', es: 'Movimiento con intención' },
-      { en: 'Flexible content system', es: 'Sistema de contenido flexible' },
-      { en: 'Accessibility stays visible', es: 'La accesibilidad permanece visible' },
+    pieces: [
+      { picture: matte('business-cards.jpg', 1600, 1202), title: { en: 'Business cards', es: 'Tarjetas de presentación' }, description: { en: 'The logo on one side; contact details and the round seal on the other.', es: 'El logo de un lado; los datos de contacto y el sello circular del otro.' } },
+      { picture: matte('bag.jpg', 1600, 1600), title: { en: 'Bag & tag', es: 'Bolsa y etiqueta' }, description: { en: 'A lilac bag with the logo and a hang tag with the seal.', es: 'Una bolsa lila con el logo y una etiqueta colgante con el sello.' } },
+      { picture: matte('monogram.jpg', 1600, 1600), title: { en: 'Monogram', es: 'Monograma' }, description: { en: 'The M with its sparkles over the brand pattern.', es: 'La M con sus destellos sobre el patrón de la marca.' } },
+      { picture: matte('agenda.jpg', 1600, 1200), title: { en: 'Appointment book', es: 'Agenda de citas' }, description: { en: 'Daily pages with columns for time, client and technician.', es: 'Páginas diarias con columnas para hora, cliente y técnica.' } },
     ],
   },
   {
@@ -586,32 +588,35 @@ const projects: ProjectSource[] = [
 
 function localize(project: ProjectSource, locale: Locale): ProjectCase {
   const t = (text: Localized) => text[locale]
+  const caption = (item: { title: Localized; description: Localized }): Caption => ({ title: t(item.title), description: t(item.description) })
   const details = project.category === 'design'
     ? {
       category: project.category,
       tools: project.tools,
-      palette: project.palette.map((color) => ({ hex: color.hex, name: t(color.name) })),
-      typography: project.typography.map((type) => ({ family: type.family, font: type.font, role: t(type.role) })),
+      cover: project.prints.front.src,
+      deliverables: project.deliverables.map(t),
+      prints: project.prints,
+      logos: project.logos,
+      palette: project.palette,
+      typography: project.typography.map((type) => ({ family: type.family, role: t(type.role), specimen: type.specimen })),
+      pieces: project.pieces.map((piece) => ({ picture: piece.picture, ...caption(piece) })),
     }
     : {
       category: project.category,
       tools: project.stack.map((tool) => tool.name),
+      cover: project.gallery[0].image,
       stack: project.stack.map((tool) => ({ name: tool.name, use: t(tool.use) })),
       code: { file: project.code.file, lines: project.code.lines, caption: t(project.code.caption) },
+      links: project.links,
+      gallery: project.gallery.map((item) => ({ image: item.image, ...caption(item) })),
+      mobile: project.mobile && { copy: t(project.mobile.copy), image: project.mobile.image },
     }
-  const gallery = project.gallery.map((item) => {
-    const text = { title: t(item.title), description: t(item.description) }
-    return 'image' in item ? { image: item.image, ...text } : { screen: item.screen, ...text }
-  })
-  const first = project.gallery[0]
-  const firstVisual: Visual = 'image' in first ? { image: first.image } : { screen: first.screen }
 
   return {
     ...details,
     slug: project.slug,
     title: project.title,
     theme: project.theme,
-    links: project.links,
     cardDescription: t(project.cardDescription),
     description: { before: t(project.description.before), emphasis: t(project.description.emphasis), after: t(project.description.after) },
     role: project.role.map(t),
@@ -621,15 +626,10 @@ function localize(project: ProjectSource, locale: Locale): ProjectCase {
     goal: t(project.goal),
     badge: { top: t(project.badge.top), bottom: t(project.badge.bottom) },
     thinkingCopy: t(project.thinkingCopy),
-    thinking: project.thinking.map((item) => ({ icon: item.icon, title: t(item.title), description: t(item.description) })),
-    process: project.process.map((item) => ({ title: t(item.title), description: t(item.description) })),
-    gallery,
-    mobile: project.mobile && {
-      copy: t(project.mobile.copy),
-      visual: project.mobile.image ? { image: project.mobile.image } : firstVisual,
-    },
-    quote: t(project.quote),
-    takeaways: project.takeaways.map(t),
+    thinking: project.thinking.map((item) => ({ icon: item.icon, ...caption(item) })),
+    process: project.process?.map(caption),
+    quote: project.quote && t(project.quote),
+    takeaways: project.takeaways?.map(t),
   }
 }
 

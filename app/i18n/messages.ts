@@ -19,7 +19,7 @@ export function localeHome(locale: Locale, hash = '') {
   return `${localePrefix(locale) || '/'}${hash}`
 }
 
-/** Turns a site path such as `/` or `/projects/willow` into its URL for the given language. */
+/** Turns a site path such as `/` or `/projects/fleurie` into its URL for the given language. */
 export function localeHref(locale: Locale, path = '/') {
   return path === '/' ? localeHome(locale) : `${localePrefix(locale)}${path}`
 }
@@ -91,7 +91,7 @@ export const messages = {
         label: 'Design',
         moreLabel: 'More design projects',
         title: 'Design projects',
-        copy: 'Interfaces and visual systems, from first sketches to final screens.',
+        copy: 'Brand identities and visual systems, from first sketches to finished pieces.',
       },
       development: {
         label: 'Development',
@@ -116,13 +116,18 @@ export const messages = {
       context: 'The context',
       challenge: 'The challenge',
       goal: 'The goal',
-      thinkingTitle: 'Core product thinking',
+      thinkingTitle: { design: 'Key design decisions', development: 'Core product thinking' },
       processTitle: 'Process & exploration',
       processCopy: 'From messy to meaningful.',
-      visualTitle: 'Visual system',
-      visualCopy: 'Color and type that set the mood.',
+      visualTitle: 'Brand system',
+      visualCopy: 'Logo, color and type that set the tone.',
+      mainLogo: 'Main logo',
+      altLogos: 'Alternate logos',
       palette: 'Palette',
       typography: 'Typography',
+      deliverables: 'Deliverables',
+      piecesTitle: 'The brand in use',
+      piecesCopy: 'The identity across different pieces.',
       buildTitle: "How it's built",
       buildCopy: 'The tools behind it and a peek at the code.',
       inAction: 'in action',
@@ -203,7 +208,7 @@ export const messages = {
         label: 'Diseño',
         moreLabel: 'Más proyectos de diseño',
         title: 'Proyectos de diseño',
-        copy: 'Interfaces y sistemas visuales, de los primeros bocetos a las pantallas finales.',
+        copy: 'Identidades de marca y sistemas visuales, de los primeros bocetos a las piezas terminadas.',
       },
       development: {
         label: 'Desarrollo',
@@ -216,7 +221,7 @@ export const messages = {
       backHome: 'Volver al inicio',
       caseStudy: { design: 'Caso de estudio · Diseño', development: 'Caso de estudio · Desarrollo' },
       role: 'Rol',
-      timeline: 'Duración',
+      timeline: 'Fecha',
       tools: 'Herramientas',
       stack: 'Stack',
       links: 'Enlaces',
@@ -228,13 +233,18 @@ export const messages = {
       context: 'El contexto',
       challenge: 'El desafío',
       goal: 'El objetivo',
-      thinkingTitle: 'Decisiones clave de producto',
+      thinkingTitle: { design: 'Decisiones clave de diseño', development: 'Decisiones clave de producto' },
       processTitle: 'Proceso y exploración',
       processCopy: 'Del desorden a una solución significativa.',
-      visualTitle: 'Sistema visual',
-      visualCopy: 'Color y tipografía que definen el tono.',
+      visualTitle: 'Sistema de marca',
+      visualCopy: 'Logo, color y tipografía que definen el tono.',
+      mainLogo: 'Logo principal',
+      altLogos: 'Logos alternativos',
       palette: 'Paleta',
       typography: 'Tipografía',
+      deliverables: 'Entregables',
+      piecesTitle: 'La marca aplicada',
+      piecesCopy: 'La identidad en distintas piezas.',
       buildTitle: 'Cómo está construido',
       buildCopy: 'Las herramientas detrás y un vistazo al código.',
       inAction: 'en acción',

@@ -11,7 +11,7 @@ const sections: Section[] = ['home', 'projects', 'about', 'skills', 'contact']
 
 type SiteHeaderProps = {
   locale: Locale
-  /** Path of the current page without the language prefix, e.g. `/` or `/projects/willow`. */
+  /** Path of the current page without the language prefix, e.g. `/` or `/projects/fleurie`. */
   path: string
   active: Section
   /** Shows the round back arrow next to the logo (used on inner pages). */

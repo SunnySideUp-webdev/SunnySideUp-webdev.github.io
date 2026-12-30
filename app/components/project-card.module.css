@@ -12,8 +12,10 @@
 .projectCard:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(45,35,50,.09); }
 
 .projectPreview { height: 205px; padding: 15px 15px 0; background: #e5d8ef; }
-/* Dark previews for Willow, North Haven and Dev Log; the others keep the lilac. */
-.projectPreview.willow, .projectPreview.haven, .projectPreview.devlog { background: var(--ink); }
+/* Dark previews for North Haven and Dev Log; the others keep the lilac. */
+.projectPreview.haven, .projectPreview.devlog { background: var(--ink); }
+/* Design work is shown as the printed piece itself, edge to edge and centered. */
+.projectPreview.printPreview { padding: 0; --screen-radius: 0; --shot-position: center; }
 .projectPreview.novatech { background: #e2d3ee; }
 
 .projectMock {
