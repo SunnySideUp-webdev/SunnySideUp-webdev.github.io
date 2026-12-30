@@ -150,6 +150,9 @@ const projects: ProjectSource[] = [
     ],
     // Approximate: sampled from flat areas of the mockups (the logo file for the black).
     palette: ['#000000', '#FFFFFF', '#D0BAE8', '#9E74B9', '#E3CBD2'],
+    typography: [
+      { family: 'Poppins Bold', role: { en: 'The TOKKI STUDIO wordmark', es: 'El nombre TOKKI STUDIO' }, specimen: tokki('type-poppins.jpg', 444, 204) },
+    ],
     cardDescription: {
       en: 'My personal brand: a bunny symbol in black, white and lilac, applied to merch and stationery.',
       es: 'Mi marca personal: un conejo en negro, blanco y lila, aplicado a merch y papelería.',
@@ -182,7 +185,7 @@ const projects: ProjectSource[] = [
       { icon: 'shapes', title: { en: 'A simple silhouette', es: 'Una silueta simple' }, description: { en: 'Long ears and a round face, drawn as one solid shape.', es: 'Orejas largas y una cara redonda, en una sola forma sólida.' } },
       { icon: 'sparkle', title: { en: 'Features in negative space', es: 'Rasgos en negativo' }, description: { en: 'The eyes and the nose are cut out of the black.', es: 'Los ojos y la nariz se recortan del negro.' } },
       { icon: 'seal', title: { en: 'Positive and negative', es: 'Positivo y negativo' }, description: { en: 'It works in black on light colors and in white on black.', es: 'Funciona en negro sobre colores claros y en blanco sobre negro.' } },
-      { icon: 'type', title: { en: 'A bold name', es: 'Un nombre con peso' }, description: { en: 'Heavy capitals sit under the symbol.', es: 'Mayúsculas gruesas acompañan al símbolo.' } },
+      { icon: 'type', title: { en: 'A bold name', es: 'Un nombre con peso' }, description: { en: 'TOKKI STUDIO is set in Poppins Bold capitals under the symbol.', es: 'TOKKI STUDIO va en mayúsculas de Poppins Bold, bajo el símbolo.' } },
     ],
     piecesPerRow: 3,
     pieces: [
