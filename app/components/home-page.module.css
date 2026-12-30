@@ -1,0 +1,311 @@
+.pageFrame {
+  width: min(100%, 1600px);
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 18px 18px 0 0;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(rgba(17, 17, 17, .009) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(17, 17, 17, .009) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+
+.flowerMark {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  min-height: 590px;
+  padding: 26px clamp(34px, 7.5vw, 118px) 96px;
+}
+
+.heroCopy {
+  position: relative;
+  z-index: 3;
+  align-self: center;
+  padding-top: 12px;
+}
+
+.rolePill,
+.sectionPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 999px;
+  background: var(--peri-soft);
+  font-size: 14px;
+}
+
+.rolePill { padding: 9px 16px; }
+.rolePill svg { width: 13px; height: 13px; color: var(--lilac-accent); }
+
+.heroCopy h1 {
+  margin: 24px 0 0;
+  font-size: clamp(47px, 5vw, 70px);
+  font-weight: 650;
+  letter-spacing: -0.065em;
+  line-height: 0.98;
+}
+
+.heroCopy h1 em {
+  color: var(--lilac-accent);
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.22em;
+  font-weight: 400;
+  letter-spacing: -0.045em;
+}
+
+.heroCopy h1 span { color: var(--lilac-accent); }
+
+.heroCopy > p {
+  max-width: 480px;
+  margin: 27px 0 0;
+  color: #373438;
+  font-size: 16px;
+  line-height: 1.62;
+}
+
+.heroButtons {
+  display: flex;
+  gap: 14px;
+  margin-top: 30px;
+}
+
+.primaryButton,
+.secondaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  min-width: 162px;
+  padding: 13px 20px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.primaryButton {
+  background: var(--ink);
+  color: white;
+}
+
+.primaryButton .flowerMark { width: 16px; height: 16px; }
+.primaryButton .flowerMark g { fill: white; }
+.secondaryButton { background: rgba(255, 255, 255, 0.56); }
+.primaryButton:hover, .secondaryButton:hover { transform: translateY(-2px); box-shadow: 0 7px 18px rgba(17, 17, 17, 0.1); }
+
+.availability {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 32px;
+  color: #3e3a3f;
+  font-size: 13px;
+}
+
+.heroVisual {
+  position: relative;
+  z-index: 2;
+  justify-self: end;
+  width: min(100%, 560px);
+  height: 560px;
+}
+
+.heroFlowerPhoto {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  overflow: hidden;
+  -webkit-mask: url('/flower-mask.svg') center / 100% 100% no-repeat;
+  mask: url('/flower-mask.svg') center / 100% 100% no-repeat;
+  filter: drop-shadow(0 14px 22px rgba(117, 90, 148, 0.12));
+}
+
+.heroFlowerPhoto img {
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+.dottedLoop {
+  position: absolute;
+  z-index: 1;
+  top: 2px;
+  right: -65px;
+  width: 270px;
+  height: 485px;
+  color: var(--lilac-mid);
+}
+.dottedLoop path { fill: none; stroke: currentColor; stroke-width: 2; stroke-dasharray: 6 7; stroke-linecap: round; }
+
+.heroSparkle { position: absolute; z-index: 4; width: 24px; height: 24px; color: var(--ink); }
+.sparkleOne { top: 20px; left: 84px; width: 15px; height: 15px; }
+.sparkleTwo { top: 47px; left: 59px; }
+.sparkleThree { right: 60px; bottom: 160px; color: white; filter: drop-shadow(0 1px 2px rgba(0,0,0,.2)); }
+.sparkleFour { bottom: 118px; left: 8px; width: 18px; height: 18px; }
+
+.roundBadge {
+  position: absolute;
+  z-index: 5;
+  right: 44px;
+  bottom: 6px;
+  width: 142px;
+  height: 142px;
+  border-radius: 50%;
+  box-shadow: 0 10px 25px rgba(74, 60, 86, .12);
+}
+.badgeDisc { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; }
+.badgeFlower { position: absolute; top: 50%; left: 50%; width: 60px; height: 60px; transform: translate(-50%, -50%); }
+
+.cornerFlower { position: absolute; z-index: 4; pointer-events: none; }
+.cornerFlower .flowerMark { width: 100%; height: 100%; }
+.leftFlower { bottom: -48px; left: -45px; width: 122px; height: 122px; }
+
+.projects {
+  position: relative;
+  padding: 38px clamp(34px, 7.5vw, 118px) 84px;
+  background: rgba(255,255,255,.35);
+}
+
+.sectionBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.sectionBar > a { display: inline-flex; gap: 12px; align-items: center; font-size: 13px; text-decoration: none; }
+.sectionBar > a:hover { text-decoration: underline; }
+.sectionBar h2 { margin: 0; font-weight: 400; }
+.sectionPill { padding: 7px 15px; }
+.sectionPill .flowerMark { width: 15px; height: 15px; }
+
+.projectGroups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px 32px;
+}
+
+.projectGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* Each group is a column so cards stretch to the same height in both groups and the More buttons line up. */
+.projectGroup { display: flex; flex-direction: column; }
+.projectGroup > .projectGrid { flex: 1; }
+.moreButton { align-self: flex-start; min-width: 0; margin-top: 22px; padding-inline: 24px; }
+
+.rightFlower { top: 2px; right: -50px; width: 116px; height: 116px; }
+.smileFlower { position: absolute; z-index: 6; bottom: -54px; left: 36px; display: grid; width: 110px; height: 110px; place-items: center; filter: drop-shadow(0 7px 12px rgba(50, 43, 54, .15)); }
+.smileFlower .flowerMark { position: absolute; width: 100%; height: 100%; }
+.smileFlower .flowerMark g { fill: #fff; }
+.smileFlower span { position: relative; display: block; width: 35px; height: 35px; border-radius: 50%; background: var(--ink); }
+.smileFlower span::before { content: '•  •'; position: absolute; top: 4px; left: 0; width: 100%; color: white; font-size: 9px; text-align: center; }
+.smileFlower span::after { content: '⌣'; position: absolute; right: 0; bottom: 3px; left: 0; color: white; font-size: 18px; line-height: 1; text-align: center; }
+
+.about {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.02fr 1.15fr .72fr;
+  gap: clamp(24px, 3vw, 52px);
+  align-items: center;
+  min-height: 470px;
+  padding: 76px clamp(34px, 6vw, 90px) 150px;
+}
+
+.aboutImage {
+  position: relative;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.27;
+  overflow: hidden;
+  -webkit-mask: url('/about-blob-mask.svg') center / contain no-repeat;
+  mask: url('/about-blob-mask.svg') center / contain no-repeat;
+}
+.aboutImage img { object-fit: cover; object-position: center; filter: grayscale(.8) contrast(.98); }
+
+.aboutCopy .sectionPill { margin-bottom: 15px; }
+.aboutCopy h2 { margin: 0; font-size: 32px; line-height: 1.08; letter-spacing: -.035em; }
+.aboutCopy h2 em { color: var(--lilac-accent); font-family: var(--font-serif); font-size: 1.17em; font-weight: 400; }
+.aboutCopy > p { max-width: 560px; margin: 14px 0 0; color: #4c494d; font-size: 14px; line-height: 1.55; }
+.skillsBlock { margin-top: 25px; scroll-margin-top: 24px; }
+.skillsHeading { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; }
+.skillsHeading h3 { flex: 0 0 auto; margin: 0; font-size: 15px; letter-spacing: .08em; text-transform: uppercase; }
+.skillArrow { width: 52px; height: 27px; color: var(--lilac-accent); }
+.skillArrow path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.skillArrowReverse { transform: scaleX(-1); }
+.skillGroups { display: grid; gap: 13px; }
+.skillGroup h4 { margin: 0 0 8px; color: #4c494d; font-size: 12px; }
+.skillGroup ul { display: flex; flex-wrap: wrap; gap: 7px; margin: 0; padding: 0; list-style: none; }
+.skillGroup li { padding: 7px 10px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,.62); font-size: 10px; white-space: nowrap; }
+
+.aboutSparkle { position: absolute; top: 112px; right: 31%; width: 48px; height: 48px; color: var(--ink); }
+.quoteCard { position: relative; min-height: 280px; margin: 0; padding: 72px 45px 32px; border-radius: 32px; background: linear-gradient(135deg,#e4d8f0,#f0e9f5); }
+.quoteFlower { position: absolute; top: 17px; left: 18px; display: grid; width: 48px; height: 48px; place-items: center; }
+.quoteFlower .flowerMark { position: absolute; width: 48px; height: 48px; }
+.quoteFlower b { position: relative; z-index: 1; color: white; font-family: var(--font-serif); font-size: 26px; }
+.quoteCard blockquote { margin: 0; font-size: 17px; line-height: 1.28; }
+.quoteCard figcaption { margin-top: 20px; color: var(--muted); font-size: 12px; }
+.quoteSparkle { position: absolute; right: -10px; bottom: 44px; width: 24px; height: 24px; }
+.quoteTape { position: absolute; right: -45px; bottom: -38px; width: 104px; height: 54px; opacity: .72; background-image: linear-gradient(rgba(180, 152, 220, .75) 1.5px, transparent 1.5px), linear-gradient(90deg, rgba(180, 152, 220, .75) 1.5px, transparent 1.5px); background-size: 14px 14px; transform: rotate(-12deg); }
+
+@media (max-width: 1100px) {
+  .hero { grid-template-columns: .9fr 1.1fr; padding-inline: 42px; }
+  .heroCopy h1 { font-size: 54px; }
+  .heroVisual { transform: scale(.92); transform-origin: center right; }
+  .projects { padding-inline: 42px; }
+  .projectGroups { grid-template-columns: 1fr; }
+  .about { grid-template-columns: 1fr 1.1fr; }
+  .quoteCard { grid-column: 2; min-height: 210px; }
+  .aboutSparkle { display: none; }
+}
+
+@media (max-width: 760px) {
+  .pageFrame { border-radius: 0; }
+  .badgeFlower { width: 46px; height: 46px; }
+  .hero { display: flex; flex-direction: column; min-height: auto; padding: 38px 20px 110px; }
+  .heroCopy { width: 100%; }
+  .heroCopy h1 { font-size: clamp(45px, 13.2vw, 62px); }
+  .heroCopy > p { font-size: 15px; }
+  .heroButtons { flex-wrap: wrap; }
+  .primaryButton,.secondaryButton { min-width: 0; flex: 1 1 150px; }
+  .availability { align-items: flex-start; flex-direction: column; }
+  .heroVisual { width: calc(100% + 20px); height: auto; aspect-ratio: 1; margin-top: 32px; transform: none; }
+  .heroFlowerPhoto { inset: 0; }
+  .roundBadge { right: 8px; bottom: -18px; width: 108px; height: 108px; }
+  .dottedLoop { right: -45px; width: 210px; height: 370px; }
+  .leftFlower { bottom: -48px; left: -56px; }
+  .projects { padding: 38px 20px 82px; }
+  .projectGrid { grid-template-columns: 1fr; }
+  .rightFlower { display: none; }
+  .smileFlower { bottom: -42px; left: 5px; width: 86px; height: 86px; }
+  .sectionBar > a { font-size: 11px; }
+  .about { grid-template-columns: 1fr; padding: 72px 20px 150px; }
+  .aboutImage { width: 100%; }
+  .aboutCopy { padding-inline: 6px; }
+  .aboutCopy h2 { font-size: 28px; }
+  .skillsHeading { justify-content: center; }
+  .skillArrow { width: 43px; }
+  .quoteCard { grid-column: 1; min-height: 220px; }
+}
+
+@media (max-width: 420px) {
+  .hero { padding-right: 16px; padding-left: 16px; }
+  .heroCopy h1 { font-size: clamp(41px, 13vw, 54px); }
+  .heroButtons { flex-direction: column; }
+  .primaryButton,.secondaryButton { width: 100%; min-height: 48px; flex-basis: auto; }
+  .projects { padding-right: 16px; padding-left: 16px; }
+  .sectionBar { align-items: flex-start; gap: 14px; }
+  .sectionBar > a { padding-block: 8px; text-align: right; }
+  .about { padding-right: 16px; padding-left: 16px; }
+  .quoteCard { padding-right: 32px; padding-left: 32px; }
+}

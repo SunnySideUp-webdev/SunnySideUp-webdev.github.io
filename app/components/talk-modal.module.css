@@ -1,0 +1,138 @@
+.overlay {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  overflow: auto;
+  background: rgba(17,17,17,.63);
+  backdrop-filter: blur(2px);
+  animation: overlayIn 180ms ease-out both;
+}
+
+.modalShell {
+  position: relative;
+  width: min(675px,calc(100vw - 38px));
+  margin: auto;
+}
+
+.modal {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 45px;
+  max-height: calc(100dvh - 38px);
+  padding: 62px 52px 58px;
+  overflow: auto;
+  border: 1px solid rgba(255,255,255,.7);
+  border-radius: 25px;
+  background: #fbf8f6;
+  box-shadow: 0 28px 70px rgba(0,0,0,.25);
+  animation: modalIn 220ms cubic-bezier(.2,.8,.2,1) both;
+  scrollbar-width: thin;
+}
+
+.closeButton {
+  position: absolute;
+  z-index: 5;
+  top: 22px;
+  right: 22px;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #e5e0e1;
+  border-radius: 50%;
+  background: rgba(255,255,255,.88);
+  box-shadow: 0 5px 14px rgba(24,19,27,.1);
+  cursor: pointer;
+}
+.closeButton span { position: absolute; top: 20px; left: 12px; width: 17px; height: 1.5px; border-radius: 4px; background: #111; transform: rotate(45deg); }
+.closeButton span:last-child { transform: rotate(-45deg); }
+.closeButton:focus-visible,.form input:focus-visible,.form select:focus-visible,.form textarea:focus-visible,.submitButton:focus-visible,.socials a:focus-visible,.contactCard a:focus-visible { outline: 3px solid rgba(180,152,220,.55); outline-offset: 2px; }
+
+.introColumn { position: relative; z-index: 2; }
+.helloPill { display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px; border-radius: 999px; background: var(--peri-soft); font-size: 13px; }
+.helloPill svg { width: 16px; height: 16px; }
+.introColumn h2 { margin: 27px 0 0; font-size: 39px; letter-spacing: -.055em; line-height: 1.03; }
+.introColumn h2 em { color: var(--lilac-accent); font-family: var(--font-serif),Georgia,serif; font-size: 1.16em; font-weight: 400; }
+.introColumn > p { margin: 22px 0 0; color: #302d31; font-size: 12px; line-height: 1.55; }
+
+.contactCard { margin-top: 31px; padding: 22px; border-radius: 26px; background: linear-gradient(145deg,#f0e8f6,#e8dcf0); }
+.contactCard > p { margin: 0 0 17px; font-size: 12px; line-height: 1.45; text-align: center; }
+.contactCard > a,.location { display: flex; align-items: center; gap: 12px; margin-top: 10px; padding: 12px 13px; border-radius: 10px; background: rgba(255,255,255,.72); color: #171417; font-size: 12px; text-decoration: none; }
+.contactCard > a svg,.location svg { width: 20px; height: 20px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.contactCard > a > span,.location > span { min-width: 0; overflow-wrap: anywhere; }
+.socials { display: flex; justify-content: center; gap: 9px; margin-top: 17px; }
+.socials a { display: grid; width: 35px; height: 35px; place-items: center; border-radius: 50%; background: rgba(255,255,255,.82); font-size: 11px; font-weight: 700; text-decoration: none; }
+
+.form { position: relative; z-index: 2; align-self: center; padding-top: 38px; }
+.form label { display: block; margin: 0 0 8px; font-size: 13px; font-weight: 650; }
+.form input,.form select,.form textarea { display: block; width: 100%; border: 1px solid #d9d3d5; border-radius: 14px; background: rgba(255,255,255,.42); color: #191619; font: inherit; font-size: 13px; transition: border-color 160ms ease,background 160ms ease; }
+.form input,.form select { height: 52px; margin-bottom: 21px; padding: 0 16px; }
+.form textarea { min-height: 154px; padding: 15px 16px; resize: vertical; line-height: 1.45; }
+.form input::placeholder,.form textarea::placeholder { color: #999398; }
+.form input:hover,.form select:hover,.form textarea:hover { border-color: #bfb5c3; background: rgba(255,255,255,.7); }
+.form select { appearance: auto; color: #777077; }
+.submitButton { display: flex; width: 100%; height: 50px; align-items: center; justify-content: center; gap: 14px; margin-top: 23px; border: 0; border-radius: 999px; background: #111; color: white; font: inherit; font-size: 14px; font-weight: 650; cursor: pointer; transition: transform 180ms ease,box-shadow 180ms ease; }
+.submitButton:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(17,17,17,.17); }
+.submitButton svg { width: 18px; height: 18px; }
+.replyNote { margin: 19px 0 0; color: #49444a; font-size: 11px; text-align: center; }
+.replyNote span { margin-right: 9px; color: var(--lilac-accent); }
+
+.blackFlower { position: absolute; z-index: 1; top: -87px; right: -78px; width: 252px; height: 252px; filter: drop-shadow(2px 0 0 white) drop-shadow(-2px 0 0 white) drop-shadow(0 2px 0 white) drop-shadow(0 -2px 0 white); }
+.blackFlower svg { width: 100%; height: 100%; }
+.purpleEdgeFlower { position: absolute; z-index: 4; top: 43%; right: -30px; display: grid; width: 66px; height: 66px; place-items: center; border-radius: 50%; background: rgba(255,255,255,.8); filter: drop-shadow(0 4px 7px rgba(34,27,38,.13)); }
+.purpleEdgeFlower img { width: 58px; height: 58px; }
+.smileFlower { position: absolute; z-index: 4; bottom: -23px; left: -34px; display: grid; width: 100px; height: 100px; place-items: center; filter: drop-shadow(0 7px 10px rgba(34,27,38,.16)); }
+.smileFlower > svg { position: absolute; width: 100%; height: 100%; }
+.smileFlower > span { position: relative; z-index: 1; display: block; width: 31px; height: 31px; border-radius: 50%; background: #111; }
+.smileFlower > span::before { content: '•  •'; position: absolute; top: 3px; left: 0; width: 100%; color: white; font-size: 8px; text-align: center; }
+.smileFlower > span::after { content: '⌣'; position: absolute; right: 0; bottom: 3px; left: 0; color: white; font-size: 17px; line-height: 1; text-align: center; }
+.modalSparkle { position: absolute; z-index: 3; color: #111; }
+.sparkleTop { top: 52px; right: 92px; width: 22px; height: 22px; }
+.sparkleTopSmall { top: 83px; right: 106px; width: 11px; height: 11px; }
+.sparkleBottom { right: 45px; bottom: 30px; width: 19px; height: 19px; }
+
+@keyframes overlayIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes modalIn { from { opacity: 0; transform: translateY(18px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+@media (max-width: 760px) {
+  .overlay { align-items: start; padding: 12px; }
+  .modalShell { width: min(100%,520px); }
+  .modal { grid-template-columns: 1fr; gap: 35px; max-height: none; padding: 58px 24px 44px; overflow: hidden; border-radius: 22px; }
+  .closeButton { position: absolute; top: 22px; right: 22px; margin: 0; }
+  .introColumn h2 { font-size: 41px; }
+  .introColumn > p { max-width: 390px; font-size: 13px; }
+  .contactCard { max-width: 390px; }
+  .form { padding-top: 0; }
+  .blackFlower { top: -30px; right: -35px; width: 126px; height: 126px; }
+  .purpleEdgeFlower { top: 48%; right: -7px; width: 54px; height: 54px; }
+  .purpleEdgeFlower img { width: 47px; height: 47px; }
+  .smileFlower { bottom: -15px; left: -4px; width: 75px; height: 75px; }
+  .smileFlower > span { width: 25px; height: 25px; }
+  .sparkleTop,.sparkleTopSmall { display: none; }
+}
+
+@media (max-width: 480px) {
+  .overlay { padding: 8px; }
+  .modalShell { width: 100%; }
+  .modal { gap: 28px; padding: 54px 18px 38px; border-radius: 18px; }
+  .closeButton { top: 14px; right: 14px; width: 44px; height: 44px; }
+  .closeButton span { top: 21px; left: 13px; }
+  .introColumn h2 { margin-top: 22px; font-size: clamp(34px,11vw,41px); }
+  .contactCard { margin-top: 24px; padding: 17px; border-radius: 20px; }
+  .contactCard > a,.location { min-height: 48px; padding-inline: 11px; overflow-wrap: anywhere; }
+  .socials a { width: 44px; height: 44px; }
+  .form input,.form select { height: 48px; margin-bottom: 17px; }
+  .form textarea { min-height: 130px; }
+  .submitButton { min-height: 48px; }
+  .blackFlower { right: -22px; width: 105px; height: 105px; }
+  .purpleEdgeFlower { display: none; }
+  .smileFlower { left: 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay,.modal { animation: none; }
+  .submitButton { transition: none; }
+}

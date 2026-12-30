@@ -1,0 +1,22 @@
+# dependencies
+/node_modules
+
+# Next.js build output
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# local environment files
+.env*
+
+# debug logs
+npm-debug.log*
+
+# macOS
+.DS_Store
+
+# Photos in public/ that the site does not use. Everything in public/ becomes a public URL,
+# so they stay out of the repository. Remove a line here if you start using that photo.
+/public/hero-sunny.png
+/public/sunny-original.png

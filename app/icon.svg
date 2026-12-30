@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <rect width="100" height="100" rx="22" fill="#fbf8f6"/>
+  <g fill="#d4c0ec">
+    <circle cx="50" cy="19" r="18"/><circle cx="76" cy="30" r="18"/><circle cx="81" cy="57" r="18"/><circle cx="63" cy="79" r="18"/><circle cx="36" cy="79" r="18"/><circle cx="18" cy="56" r="18"/><circle cx="24" cy="29" r="18"/><circle cx="50" cy="50" r="24"/>
+  </g>
+  <text x="50" y="57" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#111">SC</text>
+</svg>

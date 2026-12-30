@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <g fill="white">
+    <circle cx="300" cy="105" r="92"/>
+    <circle cx="437.89" cy="162.11" r="92"/>
+    <circle cx="495" cy="300" r="92"/>
+    <circle cx="437.89" cy="437.89" r="92"/>
+    <circle cx="300" cy="495" r="92"/>
+    <circle cx="162.11" cy="437.89" r="92"/>
+    <circle cx="105" cy="300" r="92"/>
+    <circle cx="162.11" cy="162.11" r="92"/>
+    <circle cx="300" cy="300" r="205"/>
+  </g>
+</svg>

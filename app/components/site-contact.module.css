@@ -1,0 +1,58 @@
+.contact { position: relative; min-height: 175px; padding: 55px clamp(34px, 7.5vw, 118px) 42px; background: var(--peri); }
+.contactWave { position: absolute; right: 0; bottom: calc(100% - 1px); left: 0; display: block; width: 100%; height: 50px; }
+.contactWave path { fill: var(--peri); }
+.contactInner { position: relative; z-index: 2; display: grid; grid-template-columns: 1.25fr .55fr .42fr .55fr; gap: 24px; align-items: center; }
+
+.contact h2 { margin: 0; font-size: clamp(31px, 3.4vw, 47px); line-height: 1.18; letter-spacing: -.045em; }
+.contact h2 em { color: white; font-family: var(--font-serif); font-weight: 400; }
+.contact h2 span { display: inline-flex; width: 22px; height: 22px; vertical-align: middle; }
+.contact h2 span svg { width: 100%; height: 100%; }
+
+.contactDetails { display: grid; gap: 11px; }
+.contactDetails a, .contactDetails span { padding: 11px 14px; border-radius: 8px; background: rgba(255,255,255,.45); font-size: 12px; text-decoration: none; }
+
+.socials { display: flex; gap: 8px; }
+.socials a { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 50%; background: rgba(255,255,255,.65); font-size: 12px; font-weight: 700; text-decoration: none; }
+
+.contactFlowerButton { position: relative; display: grid; min-height: 180px; padding: 0; place-items: center; border: 0; background: transparent; color: white; font-family: inherit; text-decoration: none; cursor: pointer; }
+.contactFlowerButton > svg { position: absolute; width: 185px; height: 185px; }
+/* The text stays inside the flower's solid center: about 120px wide before the petals start to notch. */
+.contactFlowerButton span { position: relative; z-index: 1; max-width: 118px; font-size: 13px; line-height: 1.25; text-align: center; text-wrap: balance; }
+.contactFlowerButton b { display: flex; width: fit-content; align-items: center; justify-content: center; gap: 7px; margin: 10px auto 0; padding: 8px 13px; border-radius: 999px; background: var(--lilac-mid); color: var(--ink); font-size: 12px; line-height: 1; transition: background 180ms ease; }
+.contactFlowerButton:hover b { background: white; }
+.contactFlowerButton b svg { width: 14px; height: 14px; flex: 0 0 auto; }
+
+.contactSparkle { position: absolute; z-index: 1; color: rgba(255,255,255,.95); }
+.contactSparkleLeft { top: 55px; left: 16px; width: 22px; height: 22px; }
+.contactSparkleTop { top: 52px; left: 38%; width: 10px; height: 10px; }
+.contactSparkleBottom { top: 112px; left: 40%; width: 8px; height: 8px; }
+
+.peekMascot { position: absolute; z-index: 3; right: 18px; bottom: -24px; width: 88px; height: 94px; background: var(--ink); clip-path: polygon(50% 0,58% 8%,67% 3%,73% 13%,84% 11%,86% 24%,96% 30%,91% 42%,100% 52%,92% 61%,95% 74%,83% 78%,79% 91%,66% 88%,58% 100%,48% 92%,37% 100%,29% 89%,16% 91%,14% 77%,3% 71%,8% 59%,0 49%,9% 39%,4% 27%,17% 22%,20% 10%,33% 13%,40% 3%); }
+.mascotEye { position: absolute; top: 27px; display: block; width: 21px; height: 28px; border-radius: 50%; background: white; }
+.mascotEye:first-child { left: 20px; transform: rotate(-8deg); }
+.mascotEye:nth-child(2) { left: 47px; transform: rotate(8deg); }
+.mascotEye i { position: absolute; right: 4px; bottom: 5px; width: 8px; height: 11px; border-radius: 50%; background: var(--ink); }
+
+.footer { position: relative; z-index: 4; display: flex; justify-content: space-between; padding: 17px clamp(34px, 7.5vw, 118px); background: var(--ink); color: white; font-size: 10px; }
+
+@media (max-width: 1100px) {
+  .contactInner { grid-template-columns: 1fr .65fr .45fr; }
+  .contactFlowerButton { display: none; }
+}
+
+@media (max-width: 760px) {
+  .contact { padding: 40px 20px 48px; }
+  .contactInner { grid-template-columns: 1fr; }
+  .contact h2 { margin-bottom: 16px; }
+  .contactDetails { width: min(100%, 320px); }
+  .contactDetails a, .contactDetails span { min-height: 44px; overflow-wrap: anywhere; }
+  .socials a { width: 44px; height: 44px; }
+  .contactSparkleTop { left: 75%; }
+  .contactSparkleBottom { left: 84%; }
+  .peekMascot { right: 8px; width: 72px; height: 80px; }
+  .footer { flex-direction: column; gap: 8px; padding: 16px 20px; font-size: 11px; line-height: 1.5; }
+}
+
+@media (max-width: 420px) {
+  .contact { padding-right: 16px; padding-left: 16px; }
+}
