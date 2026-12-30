@@ -154,144 +154,6 @@ const benchoam = picture('alan-benchoam')
 
 const projects: ProjectSource[] = [
   {
-    slug: 'tokki-studio',
-    title: 'Tokki Studio',
-    theme: 'tokki',
-    category: 'design',
-    tools: ['Illustrator', 'Photoshop'],
-    deliverables: [
-      { en: 'Symbol & logo', es: 'Símbolo y logo' },
-      { en: 'Brand colors', es: 'Colores de marca' },
-      { en: 'Merch & stationery', es: 'Merch y papelería' },
-    ],
-    card: tokki('stationery.jpg', 681, 309).src,
-    prints: { front: tokki('mark.jpg', 1024, 1024), back: tokki('card.jpg', 336, 360) },
-    // The lockups are cut from the mockups, so they are drawn small.
-    logos: [
-      { picture: tokki('mark.jpg', 1024, 1024), label: { en: 'Symbol', es: 'Símbolo' }, width: 230 },
-      { picture: tokki('lockup-positive.jpg', 190, 212), label: { en: 'Positive', es: 'Positivo' }, width: 190 },
-      { picture: tokki('lockup-negative.jpg', 160, 196), label: { en: 'Negative', es: 'Negativo' }, width: 170 },
-    ],
-    // Approximate: sampled from flat areas of the mockups (the logo file for the black).
-    palette: ['#000000', '#FFFFFF', '#D0BAE8', '#9E74B9', '#E3CBD2'],
-    typography: [
-      { family: 'Poppins Bold', role: { en: 'The TOKKI STUDIO wordmark', es: 'El nombre TOKKI STUDIO' }, specimen: tokki('type-poppins.jpg', 444, 204) },
-    ],
-    cardDescription: {
-      en: 'My personal brand: a bunny symbol in black, white and lilac, applied to merch and stationery.',
-      es: 'Mi marca personal: un conejo en negro, blanco y lila, aplicado a merch y papelería.',
-    },
-    description: {
-      before: { en: 'My personal brand: a ', es: 'Mi marca personal: un ' },
-      emphasis: { en: 'bunny', es: 'conejo' },
-      after: { en: ' that signs my work as a designer and developer.', es: ' que firma mi trabajo como diseñadora y desarrolladora.' },
-    },
-    role: [{ en: 'Brand Designer', es: 'Diseñadora de marca' }],
-    timeline: [{ en: '2026', es: '2026' }, { en: 'Personal brand', es: 'Marca personal' }],
-    context: {
-      en: 'Tokki Studio is the name I use to present and sign my work as a designer and developer. Tokki (토끼) means "rabbit" in Korean.',
-      es: 'Tokki Studio es el nombre con el que presento y firmo mi trabajo como diseñadora y desarrolladora. Tokki (토끼) significa "conejo" en coreano.',
-    },
-    challenge: {
-      en: 'Create a symbol simple enough to stay recognizable at any size, from a pin to a T-shirt.',
-      es: 'Crear un símbolo lo bastante simple para reconocerse en cualquier tamaño, desde un pin hasta una camiseta.',
-    },
-    goal: {
-      en: 'A bunny symbol and a name that work in positive and negative, with a short palette of black, white and lilac.',
-      es: 'Un símbolo y un nombre que funcionen en positivo y en negativo, con una paleta corta de negro, blanco y lila.',
-    },
-    badge: { top: { en: 'tokki', es: 'tokki' }, bottom: { en: 'studio', es: 'studio' } },
-    thinkingCopy: {
-      en: 'The choices that make the bunny recognizable.',
-      es: 'Las decisiones que hacen reconocible al conejo.',
-    },
-    thinking: [
-      { icon: 'shapes', title: { en: 'A simple silhouette', es: 'Una silueta simple' }, description: { en: 'Long ears and a round face, drawn as one solid shape.', es: 'Orejas largas y una cara redonda, en una sola forma sólida.' } },
-      { icon: 'sparkle', title: { en: 'Features in negative space', es: 'Rasgos en negativo' }, description: { en: 'The eyes and the nose are cut out of the black.', es: 'Los ojos y la nariz se recortan del negro.' } },
-      { icon: 'seal', title: { en: 'Positive and negative', es: 'Positivo y negativo' }, description: { en: 'It works in black on light colors and in white on black.', es: 'Funciona en negro sobre colores claros y en blanco sobre negro.' } },
-      { icon: 'type', title: { en: 'A bold name', es: 'Un nombre con peso' }, description: { en: 'TOKKI STUDIO is set in Poppins Bold capitals under the symbol.', es: 'TOKKI STUDIO va en mayúsculas de Poppins Bold, bajo el símbolo.' } },
-    ],
-    piecesPerRow: 3,
-    pieces: [
-      { picture: tokki('card.jpg', 336, 360), title: { en: 'Business card', es: 'Tarjeta de presentación' }, description: { en: 'Black, with the symbol and the name in white.', es: 'Negra, con el símbolo y el nombre en blanco.' } },
-      { picture: tokki('tshirt.jpg', 339, 528), title: { en: 'T-shirt', es: 'Camiseta' }, description: { en: 'The logo in white on black.', es: 'El logo en blanco sobre negro.' } },
-      { picture: tokki('pins.jpg', 335, 384), title: { en: 'Pins', es: 'Pines' }, description: { en: 'Black and lilac pins with the name.', es: 'Pines en negro y lila con el nombre.' } },
-      { picture: tokki('notebook.jpg', 336, 401), title: { en: 'Notebook', es: 'Cuaderno' }, description: { en: 'A white cover with the full logo.', es: 'Una portada blanca con el logo completo.' } },
-      { picture: tokki('mug.jpg', 335, 312), title: { en: 'Mug', es: 'Taza' }, description: { en: 'The negative version, white on black.', es: 'La versión en negativo, blanco sobre negro.' } },
-      { picture: tokki('tote.jpg', 336, 444), title: { en: 'Tote bag', es: 'Bolsa de tela' }, description: { en: 'The black logo on light pink.', es: 'El logo negro sobre rosa claro.' } },
-      { picture: tokki('phone.jpg', 339, 402), title: { en: 'Phone wallpaper', es: 'Fondo de pantalla' }, description: { en: 'The logo on the brand lilac.', es: 'El logo sobre el lila de la marca.' } },
-      { picture: tokki('letterhead.jpg', 335, 415), title: { en: 'Letterhead', es: 'Hoja membretada' }, description: { en: 'A small logo in the header.', es: 'El logo pequeño en el encabezado.' } },
-      { picture: tokki('cup.jpg', 335, 379), title: { en: 'Coffee cup', es: 'Vaso de café' }, description: { en: 'Lilac stripes and the black logo.', es: 'Franjas lilas y el logo en negro.' } },
-    ],
-  },
-  {
-    slug: 'matte-studio',
-    title: 'Matte Studio',
-    theme: 'matte',
-    category: 'design',
-    tools: ['Illustrator', 'Photoshop'],
-    deliverables: [
-      { en: 'Logo & variations', es: 'Logo y variantes' },
-      { en: 'Palette & typography', es: 'Paleta y tipografía' },
-      { en: 'Stationery & packaging', es: 'Papelería y empaque' },
-    ],
-    card: matte('cover.jpg', 1236, 1600).src,
-    prints: { front: matte('cover.jpg', 1236, 1600), back: matte('monogram.jpg', 1600, 1600) },
-    logos: [
-      { picture: matte('logo-main.jpg', 330, 150), label: { en: 'Main logo', es: 'Logo principal' }, width: 300 },
-      { picture: matte('logos-alt.jpg', 676, 152), label: { en: 'Alternate logos', es: 'Logos alternativos' }, width: 560 },
-    ],
-    // Sampled from the brand board, in its order.
-    palette: [
-      '#5A516F', '#E59D85', '#C3D6D5', '#D9DAE4', '#BDB1C0', '#E89C26', '#EDDDD3', '#E1ABC5',
-      '#E6B7A7', '#D0E1D1', '#CDBFD7', '#E5AD3E', '#B1BF6C', '#CAB4C1', '#E39064',
-    ],
-    typography: [
-      { family: 'Gishella Morely', role: { en: 'Logotype and titles', es: 'Logotipo y títulos' }, specimen: matte('type-gishella.jpg', 340, 104) },
-      { family: 'Louis George Café Light', role: { en: 'Tagline, contact details and supporting text', es: 'Lema, datos de contacto y textos de apoyo' }, specimen: matte('type-louis.jpg', 380, 106) },
-    ],
-    cardDescription: {
-      en: 'Brand identity concept for a nail & beauty studio: logo, palette and stationery.',
-      es: 'Concepto de identidad para un estudio de uñas y belleza: logo, paleta y papelería.',
-    },
-    description: {
-      before: { en: 'A brand identity for a nail & beauty studio that feels ', es: 'Una identidad para un estudio de uñas y belleza que se siente ' },
-      emphasis: { en: 'elegant', es: 'elegante' },
-      after: { en: ' and playful at once.', es: ' y juguetona a la vez.' },
-    },
-    role: [{ en: 'Brand Designer', es: 'Diseñadora de marca' }],
-    timeline: [{ en: '2023', es: '2023' }, { en: 'Personal concept', es: 'Concepto personal' }],
-    context: {
-      en: 'Matte Studio is a fictional nail & beauty studio I created as a personal project, to design a complete identity.',
-      es: 'Matte Studio es un estudio de uñas y belleza ficticio que creé como proyecto personal, para diseñar una identidad completa.',
-    },
-    challenge: {
-      en: 'Make a small beauty studio look polished and memorable, with a system that works from a business card to an appointment book.',
-      es: 'Lograr que un estudio de belleza pequeño se vea cuidado y memorable, con un sistema que funcione desde una tarjeta hasta una agenda de citas.',
-    },
-    goal: {
-      en: 'A flexible identity: a main logo with variations, a shared palette and type pairing, and pieces ready to print.',
-      es: 'Una identidad flexible: un logo principal con variantes, una paleta y un par tipográfico compartidos, y piezas listas para imprimir.',
-    },
-    badge: { top: { en: 'nails &', es: 'nails &' }, bottom: { en: 'beauty', es: 'beauty' } },
-    thinkingCopy: {
-      en: 'The choices that give the brand its personality.',
-      es: 'Las decisiones que le dan personalidad a la marca.',
-    },
-    thinking: [
-      { icon: 'type', title: { en: 'A serif with presence', es: 'Una serif con presencia' }, description: { en: 'High-contrast letters make the name feel elegant.', es: 'Letras de alto contraste que hacen que el nombre se sienta elegante.' } },
-      { icon: 'sparkle', title: { en: 'Sparkles as a signature', es: 'Destellos como firma' }, description: { en: 'Two small stars add shine to the logo and the monogram.', es: 'Dos pequeños destellos dan brillo al logo y al monograma.' } },
-      { icon: 'shapes', title: { en: 'Organic shapes', es: 'Formas orgánicas' }, description: { en: 'A pattern of soft shapes in the palette colors ties every piece together.', es: 'Un patrón de formas suaves con los colores de la paleta une todas las piezas.' } },
-      { icon: 'seal', title: { en: 'A logo for every size', es: 'Un logo para cada tamaño' }, description: { en: "The M monogram and a round seal work where the full name doesn't fit.", es: 'El monograma M y un sello circular funcionan donde el nombre completo no cabe.' } },
-    ],
-    pieces: [
-      { picture: matte('business-cards.jpg', 1600, 1202), title: { en: 'Business cards', es: 'Tarjetas de presentación' }, description: { en: 'The logo on one side; contact details and the round seal on the other.', es: 'El logo de un lado; los datos de contacto y el sello circular del otro.' } },
-      { picture: matte('bag.jpg', 1600, 1600), title: { en: 'Bag & tag', es: 'Bolsa y etiqueta' }, description: { en: 'A lilac bag with the logo and a hang tag with the seal.', es: 'Una bolsa lila con el logo y una etiqueta colgante con el sello.' } },
-      { picture: matte('monogram.jpg', 1600, 1600), title: { en: 'Monogram', es: 'Monograma' }, description: { en: 'The M with its sparkles over the brand pattern.', es: 'La M con sus destellos sobre el patrón de la marca.' } },
-      { picture: matte('agenda.jpg', 1600, 1200), title: { en: 'Appointment book', es: 'Agenda de citas' }, description: { en: 'Daily pages with columns for time, client and technician.', es: 'Páginas diarias con columnas para hora, cliente y técnica.' } },
-    ],
-  },
-  {
     slug: 'alan-benchoam',
     title: 'Alan Benchoam Photography',
     theme: 'benchoam',
@@ -305,8 +167,8 @@ const projects: ProjectSource[] = [
     card: benchoam('door-vendor.jpg', 1280, 1054).src,
     prints: { front: benchoam('irises-four.jpg', 1280, 1280), back: benchoam('red-wall.jpg', 1090, 725) },
     cardDescription: {
-      en: 'Photo editing and design for a photographer: RAW edits, composites, iris portraits, ads and price lists.',
-      es: 'Edición de fotografía y diseño para un fotógrafo: edición RAW, montajes, retratos de iris, publicidad y listas de precios.',
+      en: 'Photo editing, composites, ads and editorial design for a photographer.',
+      es: 'Edición de fotos, montajes, publicidad y diseño editorial para un fotógrafo.',
     },
     description: {
       before: { en: 'Photo editing and design for a ', es: 'Edición de fotografía y diseño para un ' },
@@ -424,6 +286,144 @@ const projects: ProjectSource[] = [
           ],
         ],
       },
+    ],
+  },
+  {
+    slug: 'matte-studio',
+    title: 'Matte Studio',
+    theme: 'matte',
+    category: 'design',
+    tools: ['Illustrator', 'Photoshop'],
+    deliverables: [
+      { en: 'Logo & variations', es: 'Logo y variantes' },
+      { en: 'Palette & typography', es: 'Paleta y tipografía' },
+      { en: 'Stationery & packaging', es: 'Papelería y empaque' },
+    ],
+    card: matte('cover.jpg', 1236, 1600).src,
+    prints: { front: matte('cover.jpg', 1236, 1600), back: matte('monogram.jpg', 1600, 1600) },
+    logos: [
+      { picture: matte('logo-main.jpg', 330, 150), label: { en: 'Main logo', es: 'Logo principal' }, width: 300 },
+      { picture: matte('logos-alt.jpg', 676, 152), label: { en: 'Alternate logos', es: 'Logos alternativos' }, width: 560 },
+    ],
+    // Sampled from the brand board, in its order.
+    palette: [
+      '#5A516F', '#E59D85', '#C3D6D5', '#D9DAE4', '#BDB1C0', '#E89C26', '#EDDDD3', '#E1ABC5',
+      '#E6B7A7', '#D0E1D1', '#CDBFD7', '#E5AD3E', '#B1BF6C', '#CAB4C1', '#E39064',
+    ],
+    typography: [
+      { family: 'Gishella Morely', role: { en: 'Logotype and titles', es: 'Logotipo y títulos' }, specimen: matte('type-gishella.jpg', 340, 104) },
+      { family: 'Louis George Café Light', role: { en: 'Tagline, contact details and supporting text', es: 'Lema, datos de contacto y textos de apoyo' }, specimen: matte('type-louis.jpg', 380, 106) },
+    ],
+    cardDescription: {
+      en: 'Brand identity concept for a nail & beauty studio: logo, palette and stationery.',
+      es: 'Concepto de identidad para un estudio de uñas y belleza: logo, paleta y papelería.',
+    },
+    description: {
+      before: { en: 'A brand identity for a nail & beauty studio that feels ', es: 'Una identidad para un estudio de uñas y belleza que se siente ' },
+      emphasis: { en: 'elegant', es: 'elegante' },
+      after: { en: ' and playful at once.', es: ' y juguetona a la vez.' },
+    },
+    role: [{ en: 'Brand Designer', es: 'Diseñadora de marca' }],
+    timeline: [{ en: '2023', es: '2023' }, { en: 'Personal concept', es: 'Concepto personal' }],
+    context: {
+      en: 'Matte Studio is a fictional nail & beauty studio I created as a personal project, to design a complete identity.',
+      es: 'Matte Studio es un estudio de uñas y belleza ficticio que creé como proyecto personal, para diseñar una identidad completa.',
+    },
+    challenge: {
+      en: 'Make a small beauty studio look polished and memorable, with a system that works from a business card to an appointment book.',
+      es: 'Lograr que un estudio de belleza pequeño se vea cuidado y memorable, con un sistema que funcione desde una tarjeta hasta una agenda de citas.',
+    },
+    goal: {
+      en: 'A flexible identity: a main logo with variations, a shared palette and type pairing, and pieces ready to print.',
+      es: 'Una identidad flexible: un logo principal con variantes, una paleta y un par tipográfico compartidos, y piezas listas para imprimir.',
+    },
+    badge: { top: { en: 'nails &', es: 'nails &' }, bottom: { en: 'beauty', es: 'beauty' } },
+    thinkingCopy: {
+      en: 'The choices that give the brand its personality.',
+      es: 'Las decisiones que le dan personalidad a la marca.',
+    },
+    thinking: [
+      { icon: 'type', title: { en: 'A serif with presence', es: 'Una serif con presencia' }, description: { en: 'High-contrast letters make the name feel elegant.', es: 'Letras de alto contraste que hacen que el nombre se sienta elegante.' } },
+      { icon: 'sparkle', title: { en: 'Sparkles as a signature', es: 'Destellos como firma' }, description: { en: 'Two small stars add shine to the logo and the monogram.', es: 'Dos pequeños destellos dan brillo al logo y al monograma.' } },
+      { icon: 'shapes', title: { en: 'Organic shapes', es: 'Formas orgánicas' }, description: { en: 'A pattern of soft shapes in the palette colors ties every piece together.', es: 'Un patrón de formas suaves con los colores de la paleta une todas las piezas.' } },
+      { icon: 'seal', title: { en: 'A logo for every size', es: 'Un logo para cada tamaño' }, description: { en: "The M monogram and a round seal work where the full name doesn't fit.", es: 'El monograma M y un sello circular funcionan donde el nombre completo no cabe.' } },
+    ],
+    pieces: [
+      { picture: matte('business-cards.jpg', 1600, 1202), title: { en: 'Business cards', es: 'Tarjetas de presentación' }, description: { en: 'The logo on one side; contact details and the round seal on the other.', es: 'El logo de un lado; los datos de contacto y el sello circular del otro.' } },
+      { picture: matte('bag.jpg', 1600, 1600), title: { en: 'Bag & tag', es: 'Bolsa y etiqueta' }, description: { en: 'A lilac bag with the logo and a hang tag with the seal.', es: 'Una bolsa lila con el logo y una etiqueta colgante con el sello.' } },
+      { picture: matte('monogram.jpg', 1600, 1600), title: { en: 'Monogram', es: 'Monograma' }, description: { en: 'The M with its sparkles over the brand pattern.', es: 'La M con sus destellos sobre el patrón de la marca.' } },
+      { picture: matte('agenda.jpg', 1600, 1200), title: { en: 'Appointment book', es: 'Agenda de citas' }, description: { en: 'Daily pages with columns for time, client and technician.', es: 'Páginas diarias con columnas para hora, cliente y técnica.' } },
+    ],
+  },
+  {
+    slug: 'tokki-studio',
+    title: 'Tokki Studio',
+    theme: 'tokki',
+    category: 'design',
+    tools: ['Illustrator', 'Photoshop'],
+    deliverables: [
+      { en: 'Symbol & logo', es: 'Símbolo y logo' },
+      { en: 'Brand colors', es: 'Colores de marca' },
+      { en: 'Merch & stationery', es: 'Merch y papelería' },
+    ],
+    card: tokki('stationery.jpg', 681, 309).src,
+    prints: { front: tokki('mark.jpg', 1024, 1024), back: tokki('card.jpg', 336, 360) },
+    // The lockups are cut from the mockups, so they are drawn small.
+    logos: [
+      { picture: tokki('mark.jpg', 1024, 1024), label: { en: 'Symbol', es: 'Símbolo' }, width: 230 },
+      { picture: tokki('lockup-positive.jpg', 190, 212), label: { en: 'Positive', es: 'Positivo' }, width: 190 },
+      { picture: tokki('lockup-negative.jpg', 160, 196), label: { en: 'Negative', es: 'Negativo' }, width: 170 },
+    ],
+    // Approximate: sampled from flat areas of the mockups (the logo file for the black).
+    palette: ['#000000', '#FFFFFF', '#D0BAE8', '#9E74B9', '#E3CBD2'],
+    typography: [
+      { family: 'Poppins Bold', role: { en: 'The TOKKI STUDIO wordmark', es: 'El nombre TOKKI STUDIO' }, specimen: tokki('type-poppins.jpg', 444, 204) },
+    ],
+    cardDescription: {
+      en: 'My personal brand: a bunny symbol in black, white and lilac, applied to merch and stationery.',
+      es: 'Mi marca personal: un conejo en negro, blanco y lila, aplicado a merch y papelería.',
+    },
+    description: {
+      before: { en: 'My personal brand: a ', es: 'Mi marca personal: un ' },
+      emphasis: { en: 'bunny', es: 'conejo' },
+      after: { en: ' that signs my work as a designer and developer.', es: ' que firma mi trabajo como diseñadora y desarrolladora.' },
+    },
+    role: [{ en: 'Brand Designer', es: 'Diseñadora de marca' }],
+    timeline: [{ en: '2026', es: '2026' }, { en: 'Personal brand', es: 'Marca personal' }],
+    context: {
+      en: 'Tokki Studio is the name I use to present and sign my work as a designer and developer. Tokki (토끼) means "rabbit" in Korean.',
+      es: 'Tokki Studio es el nombre con el que presento y firmo mi trabajo como diseñadora y desarrolladora. Tokki (토끼) significa "conejo" en coreano.',
+    },
+    challenge: {
+      en: 'Create a symbol simple enough to stay recognizable at any size, from a pin to a T-shirt.',
+      es: 'Crear un símbolo lo bastante simple para reconocerse en cualquier tamaño, desde un pin hasta una camiseta.',
+    },
+    goal: {
+      en: 'A bunny symbol and a name that work in positive and negative, with a short palette of black, white and lilac.',
+      es: 'Un símbolo y un nombre que funcionen en positivo y en negativo, con una paleta corta de negro, blanco y lila.',
+    },
+    badge: { top: { en: 'tokki', es: 'tokki' }, bottom: { en: 'studio', es: 'studio' } },
+    thinkingCopy: {
+      en: 'The choices that make the bunny recognizable.',
+      es: 'Las decisiones que hacen reconocible al conejo.',
+    },
+    thinking: [
+      { icon: 'shapes', title: { en: 'A simple silhouette', es: 'Una silueta simple' }, description: { en: 'Long ears and a round face, drawn as one solid shape.', es: 'Orejas largas y una cara redonda, en una sola forma sólida.' } },
+      { icon: 'sparkle', title: { en: 'Features in negative space', es: 'Rasgos en negativo' }, description: { en: 'The eyes and the nose are cut out of the black.', es: 'Los ojos y la nariz se recortan del negro.' } },
+      { icon: 'seal', title: { en: 'Positive and negative', es: 'Positivo y negativo' }, description: { en: 'It works in black on light colors and in white on black.', es: 'Funciona en negro sobre colores claros y en blanco sobre negro.' } },
+      { icon: 'type', title: { en: 'A bold name', es: 'Un nombre con peso' }, description: { en: 'TOKKI STUDIO is set in Poppins Bold capitals under the symbol.', es: 'TOKKI STUDIO va en mayúsculas de Poppins Bold, bajo el símbolo.' } },
+    ],
+    piecesPerRow: 3,
+    pieces: [
+      { picture: tokki('card.jpg', 336, 360), title: { en: 'Business card', es: 'Tarjeta de presentación' }, description: { en: 'Black, with the symbol and the name in white.', es: 'Negra, con el símbolo y el nombre en blanco.' } },
+      { picture: tokki('tshirt.jpg', 339, 528), title: { en: 'T-shirt', es: 'Camiseta' }, description: { en: 'The logo in white on black.', es: 'El logo en blanco sobre negro.' } },
+      { picture: tokki('pins.jpg', 335, 384), title: { en: 'Pins', es: 'Pines' }, description: { en: 'Black and lilac pins with the name.', es: 'Pines en negro y lila con el nombre.' } },
+      { picture: tokki('notebook.jpg', 336, 401), title: { en: 'Notebook', es: 'Cuaderno' }, description: { en: 'A white cover with the full logo.', es: 'Una portada blanca con el logo completo.' } },
+      { picture: tokki('mug.jpg', 335, 312), title: { en: 'Mug', es: 'Taza' }, description: { en: 'The negative version, white on black.', es: 'La versión en negativo, blanco sobre negro.' } },
+      { picture: tokki('tote.jpg', 336, 444), title: { en: 'Tote bag', es: 'Bolsa de tela' }, description: { en: 'The black logo on light pink.', es: 'El logo negro sobre rosa claro.' } },
+      { picture: tokki('phone.jpg', 339, 402), title: { en: 'Phone wallpaper', es: 'Fondo de pantalla' }, description: { en: 'The logo on the brand lilac.', es: 'El logo sobre el lila de la marca.' } },
+      { picture: tokki('letterhead.jpg', 335, 415), title: { en: 'Letterhead', es: 'Hoja membretada' }, description: { en: 'A small logo in the header.', es: 'El logo pequeño en el encabezado.' } },
+      { picture: tokki('cup.jpg', 335, 379), title: { en: 'Coffee cup', es: 'Vaso de café' }, description: { en: 'Lilac stripes and the black logo.', es: 'Franjas lilas y el logo en negro.' } },
     ],
   },
   {

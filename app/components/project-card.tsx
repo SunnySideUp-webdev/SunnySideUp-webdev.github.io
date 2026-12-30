@@ -14,6 +14,9 @@ type ProjectCardProps = {
 /** Preview card linking to a case study: used on the home page and on the design / development lists. */
 export function ProjectCard({ project, locale, headingLevel = 3 }: ProjectCardProps) {
   const Heading = headingLevel === 2 ? 'h2' : 'h3'
+  // The arrow stays on the line of the last word, so a long title never leaves it alone below.
+  const words = project.title.split(' ')
+  const lastWord = words.pop()
   return (
     <Link className={styles.projectCard} href={localeHref(locale, `/projects/${project.slug}`)} aria-label={messages[locale].home.viewCaseStudy.replace('{title}', project.title)}>
       {project.category === 'design'
@@ -27,7 +30,7 @@ export function ProjectCard({ project, locale, headingLevel = 3 }: ProjectCardPr
           </div>
         )}
       <div className={styles.projectBody}>
-        <Heading>{project.title} <span aria-hidden="true">↗</span></Heading>
+        <Heading>{words.length > 0 && `${words.join(' ')} `}<span className={styles.titleEnd}>{lastWord}<span className={styles.titleArrow} aria-hidden="true">↗</span></span></Heading>
         <p>{project.cardDescription}</p>
         <div className={styles.stackList}>{project.tools.slice(0, 3).map((tool) => <span key={tool}>{tool}</span>)}</div>
       </div>

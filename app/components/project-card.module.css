@@ -35,7 +35,8 @@
 
 .projectBody { padding: 13px 15px 15px; }
 .projectBody :is(h2, h3) { margin: 0; font-size: 17px; }
-.projectBody :is(h2, h3) span { margin-left: 5px; font-size: 13px; }
+.titleEnd { white-space: nowrap; }
+.titleArrow { margin-left: 5px; font-size: 13px; }
 .projectBody p { min-height: 42px; margin: 8px 0 12px; color: var(--muted); font-size: 12px; line-height: 1.48; }
 .stackList { display: flex; flex-wrap: wrap; gap: 5px; }
 .stackList span { padding: 6px 9px; border-radius: 999px; background: var(--peri-soft); font-size: 10px; }
